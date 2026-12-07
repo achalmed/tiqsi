@@ -3,8 +3,11 @@
 Cada proyecto guarda su RECETA en su carpeta `demo/`:
 
 - `demo.conf`: lo público de la demo (NOMBRE, REMOTO, RAMA, RAMA_REMOTA, AUTOR, CORREO_AUTOR) y lo que el escáner acepta
-  (CORREO_DOMINIOS, IP_PERMITIDAS, CELULARES_FICTICIOS, BINARIOS_PERMITIDOS, separados por comas) y lo de TERCEROS (globs de
-  bibliotecas incluidas tal cual: ahí no cuentan los correos, IP ni teléfonos de sus autores, sí lo privado y los tokens);
+  (CORREO_DOMINIOS, IP_PERMITIDAS, CELULARES_FICTICIOS, BINARIOS_PERMITIDOS, separados por comas), lo de TERCEROS (globs de
+  bibliotecas incluidas tal cual: ahí no cuentan los correos, IP ni teléfonos de sus autores, sí lo privado y los tokens) y
+  lo de CATALOGOS (globs de catálogos PÚBLICOS de referencia —el ubigeo del Perú, un CIIU—: ahí un nombre propio del país no
+  es un dato de nadie, así que no cuentan los TÉRMINOS privados fijos, y sí todo lo demás: patrones, tokens, correos, IP,
+  celulares y el nombre del archivo. Cada coincidencia perdonada se imprime: nunca se calla);
 - `excluir.txt`: lo que no sale (globs, uno por línea);
 - `sustituciones.tsv`: las sustituciones genéricas (<glob> TAB <texto o re:patrón> TAB <reemplazo>);
 - `vendor/`: lo propio de la demo, que se pone encima.
@@ -208,6 +211,7 @@ def escanear(receta: Receta, arbol: Path, mostrar: bool = False) -> list[str]:
     cel_ok = {c.strip() for c in pub.get("CELULARES_FICTICIOS", "").split(",") if c.strip()}
     bin_ok = [g.strip() for g in pub.get("BINARIOS_PERMITIDOS", "").split(",") if g.strip()]
     terceros = [g.strip() for g in pub.get("TERCEROS", "").split(",") if g.strip()]
+    catalogos = [g.strip() for g in pub.get("CATALOGOS", "").split(",") if g.strip()]
     if mostrar:
         for i, t in enumerate(fijos, 1):
             print(f"  T{i}\t{t}")
@@ -215,6 +219,7 @@ def escanear(receta: Receta, arbol: Path, mostrar: bool = False) -> list[str]:
             print(f"  R{i}\t{r.pattern}")
     bajos = [f.lower() for f in fijos]
     hallazgos = []
+    perdonadas: dict[str, int] = {}
     for p in sorted(arbol.rglob("*")):
         if not p.is_file():
             continue
@@ -230,10 +235,16 @@ def escanear(receta: Receta, arbol: Path, mostrar: bool = False) -> list[str]:
         except (UnicodeDecodeError, ValueError):
             continue
         ajeno = coincide(rel, terceros)   # una biblioteca de terceros: los datos de contacto son de sus autores
+        # Un catálogo público de referencia: que el ubigeo del Perú traiga el distrito «San Alejandro» no dice nada
+        # del despacho. Se perdona SOLO el término fijo y SOLO en la línea; el nombre del archivo y todo lo demás, no.
+        catalogo = coincide(rel, catalogos)
         for n, linea in enumerate(texto.splitlines(), 1):
             bajo = linea.lower()
             for i, b in enumerate(bajos, 1):
                 if b in bajo:
+                    if catalogo:
+                        perdonadas[rel] = perdonadas.get(rel, 0) + 1
+                        continue
                     hallazgos.append(f"{rel}:{n}: término privado T{i}")
             for i, r in enumerate(regex, 1):
                 if r.search(linea):
@@ -259,6 +270,8 @@ def escanear(receta: Receta, arbol: Path, mostrar: bool = False) -> list[str]:
             for m in CELULAR.finditer(linea):
                 if re.sub(r"\D", "", m[0]) not in cel_ok:
                     hallazgos.append(f"{rel}:{n}: celular que no está entre los ficticios ({m[0]})")
+    for rel, cuantas in sorted(perdonadas.items()):
+        print(f"  [catálogo] {rel}: {cuantas} coincidencia(s) de término privado NO cuentan (CATALOGOS de demo.conf)")
     return hallazgos
 
 
