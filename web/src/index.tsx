@@ -6,7 +6,9 @@
  *
  *   import { api, Marco, PALETA, confirmar } from '@qillqa/tiqsi'
  */
-import { Suspense, createElement, type ComponentType, type ReactNode } from 'react'
+import { Suspense, createContext, createElement, useContext, type ComponentType, type ReactNode } from 'react'
+import type { Theme } from '@mui/material/styles'
+import { PALETA_NEUTRA, PALETA_NEUTRA_OSCURA } from './minimo'
 
 /** El error de una petición: el mensaje para la persona, el detalle del servidor (`{codigo, …}`) y el estado HTTP.
  *  Todo anfitrión lanza este (así `e instanceof ErrorApi && e.estado === 409` vale en Qillqa y solo). */
@@ -48,15 +50,27 @@ export interface PropsMarco {
   modulo?: string
   /** Lo que se trabaja en la página (una rendición, un proyecto) y la ruta de «atrás». */
   titulo?: ReactNode
+  /** Junto al título, en su misma línea: pasar al anterior o al siguiente de la lista de donde se vino (Gestión
+   *  documental, 2026-10-28). El anfitrión que no lo admita lo omite. */
+  trasTitulo?: ReactNode
   volver?: string
+  /** Lo que hace la flecha de atrás en lugar de volver sin más (preguntar por cambios sin guardar, 2026-11-16). El
+   *  anfitrión que no lo admita vuelve por `volver`. */
+  alVolver?: () => void
   opciones?: OpcionPagina[]
   fondo?: string
   sinBotonModulo?: boolean
   /** Sin la barra inferior del celular (una conversación a pantalla completa, con su propia caja de escribir). */
   sinBarraInferior?: boolean
+  /** Toda la pantalla en oscuro aunque la página esté en claro, barras incluidas (la Mediateca, el kit de transmisiones); el
+   *  contenido conviene ponerlo también en `SiempreOscuro`, para el anfitrión que no lo admita. */
+  oscuro?: boolean
   /** Botones propios de la página (junto al título) y sus «⋮» (Gestión documental, Qillqasqa Q6b-2b). */
   acciones?: ReactNode
   accionesFijas?: ReactNode
+  /** El estado de lo que se trabaja («Última edición…», «En vivo»): el anfitrión lo pone a la izquierda de las acciones en
+   *  pantallas anchas (2026-11-16); la página solo lo pasa ahí y en las angostas lo muestra ella misma. */
+  estado?: ReactNode
   /** Quién más está en lo que se trabaja (la presencia del anfitrión que la tiene; sola, nada). */
   equipo?: ReactNode
   /** El botón del módulo flota sobre el contenido sin reservarle sitio (un lienzo a todo el alto). */
@@ -88,6 +102,9 @@ export interface PropsBotonAyuda {
 export interface PropsVisorPdf {
   /** Ruta de la API que entrega el PDF; vacía = nada que mostrar. */
   ruta: string
+  /** De dónde se DESCARGA, si no es la misma (2026-11-08: el visor muestra una copia sin acciones al abrirse y se descarga
+   *  el original firmado). */
+  rutaDescarga?: string
   /** Cambiarla obliga a volver a pedirlo. */
   version?: number | string
   nombre?: string
@@ -178,6 +195,14 @@ export interface AnfitrionWeb {
   paleta: Record<string, string>
   /** Si el tema es claro u oscuro (para lo que un módulo pinta con sus propios colores); claro si no lo dice. */
   modo?: 'claro' | 'oscuro'
+  /** La paleta OSCURA del anfitrión, para lo que se pinta oscuro en los dos modos (los editores de Prensa, como un
+   *  visor de fotos); sin ella, la del modo si es oscuro, o la neutra oscura. */
+  paletaOscura?: Record<string, string>
+  /** La letra de la interfaz (una familia CSS), para lo que no es MUI; sin ella, la del sistema. */
+  fuente?: string
+  /** Su tema de MUI en oscuro, para `SiempreOscuro` (`@qillqa/tiqsi/estilo`): lo que se muestra oscuro aunque la página
+   *  esté en claro (la Mediateca, el kit de transmisiones). Sin él, uno neutro armado con la paleta oscura. */
+  temaOscuro?: Theme
   /** Un almacén local para lo que el navegador no deja guardar en texto (la carpeta de una copia local). */
   almacen: {
     guardarHandle(h: FileSystemDirectoryHandle, clave?: string): Promise<void>
@@ -188,9 +213,36 @@ export interface AnfitrionWeb {
 
 let activo: AnfitrionWeb | null = null
 
+/** Lo que una página EN UN MARCO del mismo origen (los editores de Prensa: HTML suelto, sin React) lee de su anfitrión
+ *  para pintarse con su tema: `window.parent.tiqsiTema` (o el de más arriba, si el marco va dentro de otro). Se publica
+ *  al activar el anfitrión; un cambio de modo recarga la página entera, así que no hace falta seguirlo en vivo. */
+export interface TemaParaMarcos {
+  modo: 'claro' | 'oscuro'
+  paleta: Record<string, string>
+  paletaOscura: Record<string, string>
+  fuente: string
+  /** El aviso breve del anfitrión («Exportado»), si lo tiene. */
+  avisoBreve?: (texto: string) => void
+}
+
+const FUENTE_SISTEMA = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+
+export function temaParaMarcos(anfitrion: AnfitrionWeb): TemaParaMarcos {
+  const modo = anfitrion.modo ?? 'claro'
+  const aviso = anfitrion.servicios?.['avisos.breve'] as ((texto: string) => void) | undefined
+  return {
+    modo,
+    paleta: anfitrion.paleta,
+    paletaOscura: anfitrion.paletaOscura ?? (modo === 'oscuro' ? anfitrion.paleta : PALETA_NEUTRA_OSCURA),
+    fuente: anfitrion.fuente ?? FUENTE_SISTEMA,
+    avisoBreve: aviso ? (texto: string) => aviso(texto) : undefined,
+  }
+}
+
 /** El anfitrión de esta página pasa a atender los marcadores. Se llama una vez, antes de pintar. */
 export function activarAnfitrionWeb(anfitrion: AnfitrionWeb): void {
   activo = anfitrion
+  ;(globalThis as { tiqsiTema?: TemaParaMarcos }).tiqsiTema = temaParaMarcos(anfitrion)
 }
 
 export function anfitrionWeb(): AnfitrionWeb {
@@ -227,10 +279,27 @@ export const guardarHandle = (h: FileSystemDirectoryHandle, clave?: string) => a
 export const leerHandle = (clave?: string) => anfitrionWeb().almacen.leerHandle(clave)
 export const olvidarHandle = (clave?: string) => anfitrionWeb().almacen.olvidarHandle(clave)
 
-/** Los colores del anfitrión activo, leídos al usarlos (`PALETA.fondo`). */
+/** Los colores del anfitrión activo, leídos al usarlos (`PALETA.fondo`). Antes de que haya anfitrión (un módulo que
+ *  evalúa una constante con colores al importarse, como pasó el 2026-10-27 con los estados de la Mesa de Partes, que
+ *  dejó Qillqa en blanco), responde la paleta neutra en vez de tumbar la página. */
 export const PALETA: Record<string, string> = new Proxy({} as Record<string, string>, {
-  get: (_t, clave) => (typeof clave === 'string' ? anfitrionWeb().paleta[clave] : undefined),
+  get: (_t, clave) => (typeof clave === 'string' ? (activo ? activo.paleta[clave] : PALETA_NEUTRA[clave]) : undefined),
 })
+
+/** El tema de MUI oscuro del anfitrión activo, si lo da (para `SiempreOscuro`). */
+export const temaOscuroDelAnfitrion = (): Theme | undefined => activo?.temaOscuro
+
+/** La paleta oscura del anfitrión activo (la neutra oscura si no hay anfitrión o no la da). */
+export function paletaOscura(): Record<string, string> {
+  return activo ? temaParaMarcos(activo).paletaOscura : PALETA_NEUTRA_OSCURA
+}
+
+/** La paleta de la parte de la página que se está pintando: la del anfitrión, o la oscura dentro de `SiempreOscuro`. Un
+ *  módulo que se muestra oscuro la usa en vez de `PALETA` (que es siempre la del modo de la página). */
+export const ContextoPaleta = createContext<Record<string, string> | null>(null)
+export function usarPaleta(): Record<string, string> {
+  return useContext(ContextoPaleta) ?? PALETA
+}
 
 export function Marco(props: PropsMarco) {
   return createElement(anfitrionWeb().Marco, props)
@@ -288,6 +357,11 @@ export interface OpcionMenu {
   /** Una acción (crear, subir) se pinta distinto de un lugar. */
   accion?: boolean
   soloAdmin?: boolean
+  /** Otras rutas (sin consulta) que son esta misma sección (2026-11-14, Inteligencia Legislativa): la pestaña queda
+   *  marcada también en ellas. Una sección con subsecciones las lista aquí y las pone en su página como control
+   *  segmentado: pocas pestañas arriba, ninguna capacidad perdida. Admiten patrón (2026-11-15): «:x» vale por un
+   *  segmento y «/*» al final, por cualquier resto («/inteligencia/explorador/*»). */
+  tambien?: string[]
 }
 
 /** Lo que la web de un módulo declara: su pantalla, dónde va y cómo entra al menú del anfitrión. El nombre, en
@@ -303,8 +377,11 @@ export interface ModuloWeb {
   icono?: ComponentType<any>
   descripcion?: string
   opciones?: OpcionMenu[]
-  /** Sus otras pantallas, cada una con su ruta (el detalle: «/rendiciones/:id»); las monta el anfitrión igual. */
-  pantallas?: { ruta: string; cargar: () => Promise<{ default: ComponentType<any> }> }[]
+  /** Sus otras pantallas, cada una con su ruta (el detalle: «/rendiciones/:id»); las monta el anfitrión igual.
+   *  `seccion` (2026-11-15, opcional): la `ruta` de la opción del menú a la que pertenece la pantalla (una ficha de norma,
+   *  «/inteligencia/normas»). El anfitrión marca esa pestaña al abrir la pantalla sin venir de otra sección del módulo;
+   *  sin ella, la deduce de `volver` y del prefijo de la ruta. Nunca depende del título de la página. */
+  pantallas?: { ruta: string; cargar: () => Promise<{ default: ComponentType<any> }>; seccion?: string }[]
   /** Sus pantallas PÚBLICAS, sin sesión ni marco (la mesa de partes virtual: quien envía no tiene cuenta). El
    *  anfitrión las monta fuera del inicio de sesión; la ruta puede terminar en «/*». */
   publicas?: { ruta: string; cargar: () => Promise<{ default: ComponentType<any> }> }[]
@@ -314,3 +391,34 @@ export interface ModuloWeb {
 }
 
 export const definirModuloWeb = (m: ModuloWeb): ModuloWeb => m
+
+// Copiar y exportar tablas (2026-11-07): un solo menú para toda tabla de la plataforma (tabla.tsx).
+export { MenuTabla, copiarTabla, descargarExcel, descargarTexto, tablaCsv, tablaHtml, tablaMarkdown, tablaTsv } from './tabla'
+export type { Celda, TablaExportable } from './tabla'
+// Los gráficos en SVG (2026-11-08): barras y series en el tiempo, con descarga PNG/SVG y copia de la imagen.
+export { AccionesGrafico, GraficoBarras, GraficoTemporal } from './grafico'
+export type { Barra } from './grafico'
+// La lista de catálogo (2026-11-08): la forma común de ofrecer muchas cosas entre las que elegir; nunca una nube de pastillas.
+export { ListaCatalogo } from './catalogo'
+export type { ItemCatalogo } from './catalogo'
+
+// La barra de desplazamiento sutil (2026-11-09): el estilo global de cada tema y la columna que se desplaza por su cuenta.
+export { BarraPagina, Desplazable, SIN_BARRA, altoMarco, barraSutilGlobal, barraVertical, useAltoHastaAbajo, useAltoMarco } from './desplazable'
+export type { PaletaBarra, PropsDesplazable } from './desplazable'
+export { TablaDesplazable, hacia, inicioFlechas } from './tablaDesplazable'
+export type { PropsTablaDesplazable } from './tablaDesplazable'
+
+// El motor común de filtros (facetas) y su panel (2026-11-10; fase 2 del plan de filtros).
+export { FiltrosFacetados } from './filtrosFacetados'
+export type { ConteosServidor } from './filtrosFacetados'
+export { ConsultasGuardadas, huellaSeleccion } from './consultasGuardadas'
+// La franja de la ruta (T1 del Taller, 2026-11-28): la misma para un escrito, un post y un proyecto de ley.
+export { BarraDeRuta, FranjaDeRuta, NOMBRE_DE_ESTADO, PuntoDePaso, avanceDe, colorDeEstado, etapaActualDe, lineaDeEtapa,
+  pasoAbiertoDe, programasPendientes } from './ruta'
+export type { EstadoDePaso, EtapaDeRuta, PasoDeRuta, ProgramaDeRuta, RutaCompuesta } from './ruta'
+export type { ConsultaGuardada } from './consultasGuardadas'
+export {
+  SIN_DATO, activa, codigosDeTexto, plano, codigosSinRegistro, cumple, cumpleUna, distintos, filtrar as filtrarFacetas, numeroDe, opciones as opcionesFaceta,
+  rangoDe, resumen as resumenFacetas, sinFaceta, valoresDe,
+} from './facetas'
+export type { Eleccion, Faceta, Opcion, Registro, Seleccion, TipoFaceta } from './facetas'

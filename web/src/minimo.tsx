@@ -25,9 +25,11 @@ import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 import useMediaQuery from '@mui/material/useMediaQuery'
 import { ThemeProvider, createTheme } from '@mui/material/styles'
+import { BarraPagina, barraSutilGlobal, useAltoMarco } from './desplazable'
+import { ventanaZen } from './ventana'
 
 import {
-  ErrorApi, activarAnfitrionWeb, type AnfitrionWeb, type AccionSecundaria, type ModuloWeb, type OpcionMenu, type PropsBarraModulo,
+  ContextoPaleta, ErrorApi, activarAnfitrionWeb, type AnfitrionWeb, type AccionSecundaria, type ModuloWeb, type OpcionMenu, type PropsBarraModulo,
   type PropsBotonAyuda, type PropsEstadoVacio, type PropsMarco, type PropsVisorPdf,
 } from './index'
 
@@ -38,15 +40,26 @@ const CLAVE_NOMBRE = 'tiqsi_nombre'
 /** Colores neutros, con los nombres que comparten todos los anfitriones. */
 export const PALETA_NEUTRA: Record<string, string> = {
   fondo: '#F5F5F7', superficie: '#FFFFFF', superficieMedia: '#EFEFF1', borde: '#E5E5EA',
-  texto: '#1D1D1F', textoSecundario: '#515154', textoTenue: '#86868B', acento: '#0A6BDB',
+  texto: '#1D1D1F', textoSecundario: '#515154', textoTenue: '#66666B', acento: '#0061D0',
   guinda: '#1D1D1F', guindaSuave: 'rgba(29, 29, 31, 0.06)', sobrePrimario: '#FFFFFF', oscuroVisor: '#1D1D1F',
-  barra: 'rgba(255, 255, 255, 0.92)', aviso: '#9A7A3C', error: '#B5484D', exito: '#4F8A5B',
+  barra: 'rgba(255, 255, 255, 0.92)', aviso: '#806121', error: '#AD4146', exito: '#377245',
   sombra: '0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.06)',
-  superficieTenue: '#FAFAFA', apagado: '#AEAEB2', info: '#5B7DB1', avisoOscuro: '#7C5F2A',
-  avisoFondo: 'rgba(154, 122, 60, 0.09)', exitoFondo: 'rgba(79, 138, 91, 0.09)', bordeFuerte: '#D1D1D6',
-  velo: 'rgba(29, 29, 31, 0.04)', dorado: '#9A7A3C', enRevision: '#5B7DB1',
+  superficieTenue: '#FAFAFA', apagado: '#88888C', info: '#46679A', avisoOscuro: '#654A12',
+  avisoFondo: 'rgba(128, 97, 33, 0.09)', exitoFondo: 'rgba(55, 114, 69, 0.09)', bordeFuerte: '#D1D1D6',
+  velo: 'rgba(29, 29, 31, 0.04)', dorado: '#806121', enRevision: '#46679A',
   // Los estados de un trámite (borrador → observado → aprobado → firmado → enviado).
-  borrador: '#86868B', observado: '#9A7A3C', aprobado: '#4F8A8B', firmado: '#4A5C7A', enviado: '#4F8A5B',
+  borrador: '#66666B', observado: '#806121', aprobado: '#346F70', firmado: '#4A5C7A', enviado: '#377245',
+}
+
+/** Los mismos nombres, en oscuro (fondo #1E1E20): para lo que se pinta oscuro en los dos modos (`paletaOscura`). */
+export const PALETA_NEUTRA_OSCURA: Record<string, string> = {
+  fondo: '#1E1E20', superficie: '#2A2A2D', superficieTenue: '#242426', superficieMedia: '#3A3A3E', borde: '#38383B',
+  bordeFuerte: '#4A4A4F', texto: '#F5F5F7', textoSecundario: '#B4B4B9', textoTenue: '#A5A5AA', apagado: '#858588',
+  acento: '#60A8FF', guinda: '#F5F5F7', guindaSuave: 'rgba(245, 245, 247, 0.08)', sobrePrimario: '#1D1D1F',
+  oscuroVisor: '#111113', barra: 'rgba(30, 30, 32, 0.88)', aviso: '#CFAF6E', error: '#EA8B8F', exito: '#86BD92',
+  sombra: '0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.4)', info: '#8FAEE0',
+  avisoFondo: 'rgba(207, 175, 110, 0.12)', exitoFondo: 'rgba(134, 189, 146, 0.12)', velo: 'rgba(245, 245, 247, 0.06)',
+  dorado: '#CFAF6E',
 }
 
 /** El tema de la cáscara: neutro, con la tinta como color principal y los botones sin mayúsculas (como Qillqa). */
@@ -63,7 +76,28 @@ const TEMA = createTheme({
     fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
     button: { textTransform: 'none', fontWeight: 600 },
   },
+  // Las ventanas «tipo Zen Browser», como en Qillqa (`ventana.tsx`).
+  components: { MuiCssBaseline: { styleOverrides: barraSutilGlobal(PALETA_NEUTRA) }, ...ventanaZen(PALETA_NEUTRA) },
 })
+
+let temaOscuroNeutro: ReturnType<typeof createTheme> | null = null
+/** El tema de la cáscara en oscuro (para `oscuro` del marco), armado la primera vez que se pide. */
+function temaNeutroOscuro() {
+  temaOscuroNeutro ??= createTheme({
+    palette: {
+      mode: 'dark',
+      primary: { main: PALETA_NEUTRA_OSCURA.texto, contrastText: PALETA_NEUTRA_OSCURA.sobrePrimario },
+      background: { default: PALETA_NEUTRA_OSCURA.fondo, paper: PALETA_NEUTRA_OSCURA.superficie },
+      text: { primary: PALETA_NEUTRA_OSCURA.texto, secondary: PALETA_NEUTRA_OSCURA.textoSecundario },
+      divider: PALETA_NEUTRA_OSCURA.borde,
+      error: { main: PALETA_NEUTRA_OSCURA.error }, success: { main: PALETA_NEUTRA_OSCURA.exito }, warning: { main: PALETA_NEUTRA_OSCURA.aviso },
+    },
+    shape: { borderRadius: 10 },
+    typography: { fontFamily: TEMA.typography.fontFamily, button: { textTransform: 'none', fontWeight: 600 } },
+    components: { MuiCssBaseline: { styleOverrides: barraSutilGlobal(PALETA_NEUTRA_OSCURA) }, ...ventanaZen(PALETA_NEUTRA_OSCURA, { oscuro: true }) },
+  })
+  return temaOscuroNeutro
+}
 
 // --- el almacén local (IndexedDB): lo que el navegador no deja guardar como texto ------------------------
 const BASE = 'tiqsi-almacen'
@@ -98,9 +132,38 @@ const conFicha = (): Record<string, string> => {
   return ficha ? { Authorization: `Bearer ${ficha}` } : {}
 }
 
+// La sesión vencida (2026-11-13): un 401 ya no recarga la página sin aviso (se perdía lo que se estaba escribiendo en
+// un formulario); se avisa una vez, abajo, y se vuelve a entrar con el botón cuando uno haya puesto a salvo su texto.
+let sesionVencida = false
+const oyentesSesion = new Set<() => void>()
+function avisarSesionVencida(): void {
+  if (sesionVencida) return
+  sesionVencida = true
+  for (const o of oyentesSesion) o()
+}
+
+function AvisoSesionVencida() {
+  const [vencida, setVencida] = useState(sesionVencida)
+  useEffect(() => {
+    const oir = () => setVencida(true)
+    oyentesSesion.add(oir)
+    return () => { oyentesSesion.delete(oir) }
+  }, [])
+  if (!vencida) return null
+  return (
+    <Box role="alert" sx={{
+      position: 'fixed', left: 16, right: 16, bottom: 'calc(16px + env(safe-area-inset-bottom, 0px))', zIndex: 1400, mx: 'auto', maxWidth: 520,
+      display: 'flex', alignItems: 'center', gap: 1.5, px: 2, py: 1.25, borderRadius: 2, bgcolor: 'text.primary', color: 'background.paper', boxShadow: 6,
+    }}>
+      <Typography variant="body2" sx={{ flex: 1 }}>La sesión venció, vuelva a entrar.</Typography>
+      <Button size="small" variant="contained" onClick={salir} sx={{ flexShrink: 0 }}>Entrar</Button>
+    </Box>
+  )
+}
+
 /** Una respuesta que no es 2xx → `ErrorApi` con el mensaje del servidor (o el primero de sus errores). */
 async function fallo(r: Response): Promise<never> {
-  if (r.status === 401 && localStorage.getItem(CLAVE_FICHA)) salir()
+  if (r.status === 401 && localStorage.getItem(CLAVE_FICHA)) avisarSesionVencida()
   const cuerpo = await r.json().catch(() => null)
   const detalle = cuerpo?.detail
   const mensaje = typeof detalle === 'string' ? detalle
@@ -186,24 +249,31 @@ function SeccionesDelProyecto({ secciones }: { secciones: OpcionMenu[] }) {
   )
 }
 
-function MarcoMinimo({ fondo, children, nombre, titulo, volver, opciones, menu, secciones, acciones, accionesFijas }: PropsMarco & { nombre: string; menu: OpcionMenu[]; secciones: OpcionMenu[] }) {
-  return (
-    <Box sx={{ minHeight: '100dvh', bgcolor: fondo ?? PALETA_NEUTRA.fondo, display: 'flex', flexDirection: 'column' }}>
-      <Box component="header" sx={{ display: 'flex', alignItems: 'center', gap: 1.5, px: 2, py: 1, bgcolor: PALETA_NEUTRA.barra,
-        borderBottom: `1px solid ${PALETA_NEUTRA.borde}`, position: 'sticky', top: 0, zIndex: 10 }}>
-        {volver && <Button component={Link} to={volver} size="small" aria-label="Atrás" sx={{ minWidth: 0 }}>‹</Button>}
+function MarcoMinimo({ fondo, oscuro = false, children, nombre, titulo, trasTitulo, volver, alVolver, opciones, menu, secciones, acciones, accionesFijas, estado }: PropsMarco & { nombre: string; menu: OpcionMenu[]; secciones: OpcionMenu[] }) {
+  const P = oscuro ? PALETA_NEUTRA_OSCURA : PALETA_NEUTRA
+  // Su barra ya va pegada arriba: su alto, a `--marco-alto` (la cabecera de una tabla se pega debajo).
+  const barraMarco = useAltoMarco()
+  const marco = (
+    <Box sx={{ minHeight: '100dvh', bgcolor: fondo ?? P.fondo, display: 'flex', flexDirection: 'column' }}>
+      <Box component="header" ref={barraMarco} sx={{ display: 'flex', alignItems: 'center', gap: 1.5, px: 2, py: 1, bgcolor: P.barra,
+        borderBottom: `1px solid ${P.borde}`, position: 'sticky', top: 0, zIndex: 10 }}>
+        {volver && (alVolver
+          ? <Button onClick={alVolver} size="small" aria-label="Atrás" sx={{ minWidth: 0 }}>‹</Button>
+          : <Button component={Link} to={volver} size="small" aria-label="Atrás" sx={{ minWidth: 0 }}>‹</Button>)}
         <Typography noWrap sx={{ fontWeight: 700, flex: 1, minWidth: 0 }}>
-          {nombre}{titulo ? <Box component="span" sx={{ fontWeight: 400, color: PALETA_NEUTRA.textoSecundario }}> · {titulo}</Box> : null}
+          {nombre}{titulo ? <Box component="span" sx={{ fontWeight: 400, color: P.textoSecundario }}> · {titulo}</Box> : null}
         </Typography>
+        {trasTitulo}
+        {estado && <Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 1 }}>{estado}</Box>}
         {(acciones || accionesFijas) && <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>{acciones}{accionesFijas}</Box>}
-        <Typography variant="body2" sx={{ color: PALETA_NEUTRA.textoSecundario, display: { xs: 'none', sm: 'block' } }}>
+        <Typography variant="body2" sx={{ color: P.textoSecundario, display: { xs: 'none', sm: 'block' } }}>
           {localStorage.getItem(CLAVE_NOMBRE)}
         </Typography>
         <Button size="small" onClick={salir}>Salir</Button>
       </Box>
       {opciones && opciones.length > 0 && (
-        <Box component="nav" sx={{ display: 'flex', gap: 0.5, px: 1.5, py: 0.75, overflowX: 'auto', bgcolor: PALETA_NEUTRA.barra,
-          borderBottom: `1px solid ${PALETA_NEUTRA.borde}` }}>
+        <Box component="nav" sx={{ display: 'flex', gap: 0.5, px: 1.5, py: 0.75, overflowX: 'auto', bgcolor: P.barra,
+          borderBottom: `1px solid ${P.borde}` }}>
           {opciones.map((o) => (
             <Button key={o.clave} size="small" startIcon={o.icono} onClick={o.alPulsar}
               variant={o.activa ? 'contained' : 'text'} disableElevation sx={{ flexShrink: 0, textTransform: 'none' }}>
@@ -216,7 +286,15 @@ function MarcoMinimo({ fondo, children, nombre, titulo, volver, opciones, menu, 
       {!(opciones && opciones.length > 0) && <MenuDelModulo menu={menu} />}
       {/* Una columna que ocupa lo que queda: una pantalla con `flex: 1` (el marco del Observatorio) llena la ventana. */}
       <Box component="main" sx={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>{children}</Box>
+      {/* La barra de la página, siempre visible (quien no tiene rueda ni ratón la arrastra). */}
+      <BarraPagina />
     </Box>
+  )
+  if (!oscuro) return marco
+  return (
+    <ContextoPaleta.Provider value={PALETA_NEUTRA_OSCURA}>
+      <ThemeProvider theme={temaNeutroOscuro()}>{marco}</ThemeProvider>
+    </ContextoPaleta.Provider>
   )
 }
 
@@ -387,6 +465,7 @@ export function CascaronMinimo({ modulo, modulos, nombre }: { modulo?: ModuloWeb
     <ThemeProvider theme={TEMA}>
     <BrowserRouter>
       <CssBaseline />
+      <AvisoSesionVencida />
       <Suspense fallback={<Box sx={{ display: 'grid', placeItems: 'center', minHeight: '100dvh' }}><CircularProgress /></Box>}>
         <Routes>
           {publicas.map(({ ruta, Pantalla: Publica }) => <Route key={ruta} path={ruta} element={<Publica />} />)}

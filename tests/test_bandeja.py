@@ -149,3 +149,19 @@ def test_el_anfitrion_reparte_la_bandeja_del_modulo():
         return recibidos
 
     assert correr(caso()) == ["m:1"]
+
+
+def test_lo_que_nadie_oye_se_anota_una_vez_por_tipo(caplog):
+    """Un evento sin oyente se da por entregado, como siempre, pero ya no en silencio (2026-11-12)."""
+    import logging
+
+    bus = Bus()
+    b = BandejaEnMemoria()
+    for _ in range(3):
+        b.guardar("modulo.nadie_lo_oye", {"x": 1}, origen="modulo")
+    rep = Repartidor(bus, {"modulo": b})
+    with caplog.at_level(logging.INFO, logger="tiqsi.bandeja"):
+        assert correr(rep.ronda()) == {"entregados": 3, "fallidos": 0}
+    avisos = [r for r in caplog.records if "Nadie oye" in r.getMessage()]
+    assert len(avisos) == 1 and "modulo.nadie_lo_oye" in avisos[0].getMessage()
+    assert rep.sin_oyente == {"modulo.nadie_lo_oye": 3} and bus.oyentes("modulo.nadie_lo_oye") == 0

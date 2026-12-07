@@ -7,14 +7,58 @@
   "exports": {
     ".": "./src/index.tsx",
     "./estilo": "./src/estilo.tsx",
-    "./minimo": "./src/minimo.tsx"
+    "./ventana": "./src/ventana.tsx",
+    "./minimo": "./src/minimo.tsx",
+    "./hoja": "./src/hoja/index.ts",
+    "./hoja/editor": "./src/hoja/editor.tsx",
+    "./editor": "./src/editor/index.ts",
+    "./editor/barra": "./src/editor/barra.tsx",
+    "./editor/*": "./src/editor/*",
+    "./apa": "./src/apa.ts",
+    "./ruta": "./src/rutaPura.ts",
+    "./rotulos": "./src/rotulos.ts",
+    "./sesion": "./src/sesion.ts"
   },
   "peerDependencies": {
     "@emotion/react": "^11",
     "@emotion/styled": "^11",
+    "@mui/icons-material": "^5",
     "@mui/material": "^5",
+    "@tiptap/core": "^3.32",
+    "@tiptap/extension-table": "^3.32",
+    "@tiptap/pm": "^3.32",
     "react": "^18",
     "react-dom": "^18",
-    "react-router": "^7"
+    "react-router": "^7",
+    "@tiptap/react": "^3.32",
+    "@tiptap/extension-text-align": "^3.32",
+    "@tiptap/extension-superscript": "^3.32",
+    "@tiptap/extension-subscript": "^3.32"
+  },
+  "peerDependenciesMeta": {
+    "@mui/icons-material": {
+      "optional": true
+    },
+    "@tiptap/core": {
+      "optional": true
+    },
+    "@tiptap/extension-table": {
+      "optional": true
+    },
+    "@tiptap/pm": {
+      "optional": true
+    },
+    "@tiptap/react": {
+      "optional": true
+    },
+    "@tiptap/extension-text-align": {
+      "optional": true
+    },
+    "@tiptap/extension-superscript": {
+      "optional": true
+    },
+    "@tiptap/extension-subscript": {
+      "optional": true
+    }
   }
 }

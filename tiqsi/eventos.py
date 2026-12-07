@@ -46,6 +46,10 @@ class Bus:
         evento = Evento(tipo, dict(datos or {}), origen)
         return len(self._coinciden(tipo)) - len(await self.entregar(evento))
 
+    def oyentes(self, tipo: str) -> int:
+        """Cuántas suscripciones oyen `tipo` (0: nadie; el repartidor lo anota)."""
+        return len(self._coinciden(tipo))
+
     def _coinciden(self, tipo: str) -> list[tuple[str, str, Manejador]]:
         return [s for s in list(self._suscritos) if fnmatchcase(tipo, s[0])]
 

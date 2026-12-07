@@ -111,11 +111,29 @@ def test_identidad_da_las_cuentas_completas(tmp_path):
     app = crear_app([Manifiesto(id="m", nombre="Módulo", version="0.1.0", necesita=("identidad.v1",))],
                     nombre="Prueba", secreto=SECRETO, cuentas=archivo)
     identidad = app.state.anfitrion.capacidades.obtener("identidad.v1")
-    ana = {"id": 1, "usuario": "ana", "nombre_completo": "Ana Pérez Soto", "nombres": "Ana", "cargo": "Asesora",
-           "dni": "12345678", "rol": "administrador", "activo": True}
+    ana = {"id": 1, "usuario": "ana", "nombre": "Ana Pérez Soto", "nombre_completo": "Ana Pérez Soto", "nombres": "Ana",
+           "cargo": "Asesora", "cargo_vigente": "Asesora", "dni": "12345678", "rol": "administrador", "activo": True,
+           "es_administrador": True, "puede_escribir": True, "es_invitado": False}
     assert asyncio.run(identidad.cuenta(1)) == ana
     assert asyncio.run(identidad.cuentas()) == [ana]
     assert asyncio.run(identidad.cuenta(7)) is None
+    # «por_usuario», como en Qillqa (2026-11-12): sin mayúsculas ni espacios de sobra.
+    assert asyncio.run(identidad.por_usuario("  ANA ")) == ana
+    assert asyncio.run(identidad.por_usuario("")) is None and asyncio.run(identidad.por_usuario("luis")) is None
+
+
+def test_los_permisos_se_derivan_de_rol_y_activo():
+    """Un módulo que corre solo decide como en Qillqa (2026-11-12): sin cuenta activa no administra ni escribe."""
+    from tiqsi.minimo import ficha_cuenta
+
+    base = {"id": 2, "usuario": "luis", "nombre": "", "cargo": "", "rol": "administrador", "activo": True}
+    assert ficha_cuenta(base)["nombre"] == "luis"
+    inactivo = ficha_cuenta({**base, "activo": False})
+    assert not inactivo["es_administrador"] and not inactivo["puede_escribir"] and not inactivo["es_invitado"]
+    invitado = ficha_cuenta({**base, "rol": "invitado"})
+    assert invitado["es_invitado"] and not invitado["puede_escribir"] and not invitado["es_administrador"]
+    asesor = ficha_cuenta({**base, "rol": "asesor"})
+    assert asesor["puede_escribir"] and not asesor["es_administrador"]
 
 
 def test_la_pagina_abre_en_un_enlace_directo(tmp_path):

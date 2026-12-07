@@ -69,11 +69,18 @@ class Repartidor:
     def __init__(self, bus: Bus, bandejas: dict[str, Bandeja]) -> None:
         self.bus = bus
         self.bandejas = bandejas
+        # Los tipos que salieron sin nadie que los oiga (2026-11-12): se anotan una vez por tipo y proceso. Antes se daban
+        # por entregados en silencio (así se perdió «pl.parte_estado» en Qillqa: auditoría de integraciones, pendiente 13).
+        self.sin_oyente: dict[str, int] = {}
 
     async def ronda(self, limite: int = 100) -> dict[str, int]:
         cuenta = {"entregados": 0, "fallidos": 0}
         for nombre, bandeja in self.bandejas.items():
             for p in await bandeja.pendientes(limite):
+                if self.bus.oyentes(p.tipo) == 0:
+                    if p.tipo not in self.sin_oyente:
+                        registro.info("Nadie oye «%s» (de «%s»): se da por entregado. Se anota solo la primera vez.", p.tipo, nombre)
+                    self.sin_oyente[p.tipo] = self.sin_oyente.get(p.tipo, 0) + 1
                 fallos = await self.bus.entregar(Evento(p.tipo, p.datos, p.origen, id=f"{nombre}:{p.id}"))
                 if fallos:
                     await bandeja.fallo(p.id, "; ".join(fallos)[:1000])

@@ -1,0 +1,2445 @@
+{
+ "_": "Casos compartidos por hoja.ts (web/pruebas/hoja.test.ts) y hoja.py (tests/test_hoja.py); «orientaciones», por orientacionTabla.ts y el serializador del PDF. Los resultados esperados son los de hoja.ts, revisados a mano; un cambio de regla se hace en los dos y se regeneran aquí.",
+ "numeros": [
+  {
+   "texto": "S/ 1,250,000.50",
+   "numero": {
+    "valor": 1250000.5,
+    "decimales": 2,
+    "moneda": true,
+    "porcentaje": false,
+    "miles": true,
+    "entero": false
+   }
+  },
+  {
+   "texto": "1 250 000,50",
+   "numero": {
+    "valor": 1250000.5,
+    "decimales": 2,
+    "moneda": false,
+    "porcentaje": false,
+    "miles": true,
+    "entero": false
+   }
+  },
+  {
+   "texto": "12.5 %",
+   "numero": {
+    "valor": 12.5,
+    "decimales": 1,
+    "moneda": false,
+    "porcentaje": true,
+    "miles": false,
+    "entero": false
+   }
+  },
+  {
+   "texto": "(300)",
+   "numero": {
+    "valor": -300,
+    "decimales": 0,
+    "moneda": false,
+    "porcentaje": false,
+    "miles": false,
+    "entero": true
+   }
+  },
+  {
+   "texto": "1.234.567",
+   "numero": {
+    "valor": 1234567,
+    "decimales": 0,
+    "moneda": false,
+    "porcentaje": false,
+    "miles": true,
+    "entero": false
+   }
+  },
+  {
+   "texto": "1.234",
+   "numero": {
+    "valor": 1.234,
+    "decimales": 3,
+    "moneda": false,
+    "porcentaje": false,
+    "miles": false,
+    "entero": false
+   }
+  },
+  {
+   "texto": "1,5",
+   "numero": {
+    "valor": 1.5,
+    "decimales": 1,
+    "moneda": false,
+    "porcentaje": false,
+    "miles": false,
+    "entero": false
+   }
+  },
+  {
+   "texto": "2502788",
+   "numero": {
+    "valor": 2502788,
+    "decimales": 0,
+    "moneda": false,
+    "porcentaje": false,
+    "miles": false,
+    "entero": true
+   }
+  },
+  {
+   "texto": "abc",
+   "numero": null
+  },
+  {
+   "texto": "-",
+   "numero": null
+  },
+  {
+   "texto": "S/. 3 500",
+   "numero": {
+    "valor": 3500,
+    "decimales": 0,
+    "moneda": true,
+    "porcentaje": false,
+    "miles": true,
+    "entero": false
+   }
+  },
+  {
+   "texto": "1,23,4",
+   "numero": null
+  },
+  {
+   "texto": "0012",
+   "numero": {
+    "valor": 12,
+    "decimales": 0,
+    "moneda": false,
+    "porcentaje": false,
+    "miles": false,
+    "entero": true
+   }
+  },
+  {
+   "texto": "−45",
+   "numero": {
+    "valor": -45,
+    "decimales": 0,
+    "moneda": false,
+    "porcentaje": false,
+    "miles": false,
+    "entero": true
+   }
+  },
+  {
+   "texto": "1,234,567.891",
+   "numero": {
+    "valor": 1234567.891,
+    "decimales": 3,
+    "moneda": false,
+    "porcentaje": false,
+    "miles": true,
+    "entero": false
+   }
+  },
+  {
+   "texto": "-S/ 12.30",
+   "numero": {
+    "valor": -12.3,
+    "decimales": 2,
+    "moneda": true,
+    "porcentaje": false,
+    "miles": false,
+    "entero": false
+   }
+  },
+  {
+   "texto": "1.234,56",
+   "numero": {
+    "valor": 1234.56,
+    "decimales": 2,
+    "moneda": false,
+    "porcentaje": false,
+    "miles": true,
+    "entero": false
+   }
+  },
+  {
+   "texto": "1'000",
+   "numero": {
+    "valor": 1000,
+    "decimales": 0,
+    "moneda": false,
+    "porcentaje": false,
+    "miles": true,
+    "entero": false
+   }
+  },
+  {
+   "texto": "",
+   "numero": null
+  },
+  {
+   "texto": "12a",
+   "numero": null
+  }
+ ],
+ "formatos": [
+  {
+   "texto": "1500",
+   "formato": "numero",
+   "resultado": "1,500"
+  },
+  {
+   "texto": "1500",
+   "formato": "moneda",
+   "resultado": "S/ 1,500.00"
+  },
+  {
+   "texto": "12,5%",
+   "formato": "porcentaje",
+   "resultado": "12.5 %"
+  },
+  {
+   "texto": "0.335",
+   "formato": "porcentaje",
+   "resultado": "0.34 %"
+  },
+  {
+   "texto": "3/1/26",
+   "formato": "fecha",
+   "resultado": "03/01/2026"
+  },
+  {
+   "texto": "2026-13-01",
+   "formato": "fecha",
+   "resultado": null
+  },
+  {
+   "texto": "texto",
+   "formato": "moneda",
+   "resultado": null
+  },
+  {
+   "texto": "1,234.5",
+   "formato": "numero",
+   "resultado": "1,234.5"
+  },
+  {
+   "texto": "2.675",
+   "formato": "moneda",
+   "resultado": "S/ 2.67"
+  },
+  {
+   "texto": "-0.004",
+   "formato": "moneda",
+   "resultado": "S/ 0.00"
+  }
+ ],
+ "tablas": [
+  {
+   "nombre": "cuadro de proyectos con CUI, años y monto en soles",
+   "tabla": {
+    "numerar": true,
+    "columnas": [
+     {
+      "formato": "",
+      "sumar": ""
+     },
+     {
+      "formato": "",
+      "sumar": ""
+     },
+     {
+      "formato": "",
+      "sumar": ""
+     },
+     {
+      "formato": "",
+      "sumar": ""
+     },
+     {
+      "formato": "moneda",
+      "sumar": ""
+     }
+    ],
+    "filas": [
+     {
+      "tipo": "",
+      "encabezado": true,
+      "celdas": [
+       {
+        "texto": "N°",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "Proyecto",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "CUI",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "Año",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "Monto",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     },
+     {
+      "tipo": "",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "Mejoramiento A",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "2502788",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "2025",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "1500000",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     },
+     {
+      "tipo": "",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "7",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "Creación B",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "2611223",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "2026",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "S/ 2,000,000.00",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     },
+     {
+      "tipo": "subtotal",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "Subtotal",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     },
+     {
+      "tipo": "",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "C",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "2499001",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "2026",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "250.5",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     },
+     {
+      "tipo": "total",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "Total",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "x",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     }
+    ]
+   },
+   "cambios": [
+    {
+     "fila": 1,
+     "celda": 0,
+     "texto": "1",
+     "motivo": "numero"
+    },
+    {
+     "fila": 1,
+     "celda": 4,
+     "texto": "S/ 1,500,000.00",
+     "motivo": "formato"
+    },
+    {
+     "fila": 2,
+     "celda": 0,
+     "texto": "2",
+     "motivo": "numero"
+    },
+    {
+     "fila": 3,
+     "celda": 4,
+     "texto": "S/ 3,500,000.00",
+     "motivo": "suma"
+    },
+    {
+     "fila": 4,
+     "celda": 0,
+     "texto": "3",
+     "motivo": "numero"
+    },
+    {
+     "fila": 4,
+     "celda": 4,
+     "texto": "S/ 250.50",
+     "motivo": "formato"
+    },
+    {
+     "fila": 5,
+     "celda": 4,
+     "texto": "S/ 3,500,250.50",
+     "motivo": "suma"
+    }
+   ]
+  },
+  {
+   "nombre": "columnas automáticas: cifras con miles se suman; SNIP y DNI no",
+   "tabla": {
+    "numerar": false,
+    "columnas": [
+     {
+      "formato": "",
+      "sumar": ""
+     },
+     {
+      "formato": "",
+      "sumar": ""
+     },
+     {
+      "formato": "",
+      "sumar": ""
+     },
+     {
+      "formato": "",
+      "sumar": ""
+     }
+    ],
+    "filas": [
+     {
+      "tipo": "",
+      "encabezado": true,
+      "celdas": [
+       {
+        "texto": "Distrito",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "Código SNIP",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "Beneficiarios",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "Inversión (S/)",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     },
+     {
+      "tipo": "",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "Huanta",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "123456",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "1200",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "1,250.50",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     },
+     {
+      "tipo": "",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "Saurama",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "223344",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "35",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "10,000",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     },
+     {
+      "tipo": "",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "Vilcas",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "-",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "—",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "3,000.25",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     },
+     {
+      "tipo": "total",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "Total",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     }
+    ]
+   },
+   "cambios": [
+    {
+     "fila": 4,
+     "celda": 2,
+     "texto": "1235",
+     "motivo": "suma"
+    },
+    {
+     "fila": 4,
+     "celda": 3,
+     "texto": "14,250.75",
+     "motivo": "suma"
+    }
+   ]
+  },
+  {
+   "nombre": "sumar forzado y prohibido; porcentaje y texto",
+   "tabla": {
+    "numerar": false,
+    "columnas": [
+     {
+      "formato": "",
+      "sumar": ""
+     },
+     {
+      "formato": "",
+      "sumar": "si"
+     },
+     {
+      "formato": "",
+      "sumar": "no"
+     },
+     {
+      "formato": "porcentaje",
+      "sumar": ""
+     },
+     {
+      "formato": "",
+      "sumar": ""
+     }
+    ],
+    "filas": [
+     {
+      "tipo": "",
+      "encabezado": true,
+      "celdas": [
+       {
+        "texto": "Nombre",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "DNI",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "Cantidad",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "Avance",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "Nota",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     },
+     {
+      "tipo": "",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "a",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "10",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "3",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "12,5%",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "bien",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     },
+     {
+      "tipo": "",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "b",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "20",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "4",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "0.5",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "mal",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     },
+     {
+      "tipo": "total",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "Total",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     }
+    ]
+   },
+   "cambios": [
+    {
+     "fila": 1,
+     "celda": 3,
+     "texto": "12.5 %",
+     "motivo": "formato"
+    },
+    {
+     "fila": 2,
+     "celda": 3,
+     "texto": "0.5 %",
+     "motivo": "formato"
+    },
+    {
+     "fila": 3,
+     "celda": 1,
+     "texto": "30",
+     "motivo": "suma"
+    },
+    {
+     "fila": 3,
+     "celda": 3,
+     "texto": "13.0 %",
+     "motivo": "suma"
+    }
+   ]
+  },
+  {
+   "nombre": "sin encabezado, numerada; fechas",
+   "tabla": {
+    "numerar": true,
+    "columnas": [
+     {
+      "formato": "",
+      "sumar": ""
+     },
+     {
+      "formato": "fecha",
+      "sumar": ""
+     },
+     {
+      "formato": "numero",
+      "sumar": ""
+     }
+    ],
+    "filas": [
+     {
+      "tipo": "",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "3/1/26",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "1500",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     },
+     {
+      "tipo": "",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "2026-02-28",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "2500.5",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     },
+     {
+      "tipo": "",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "31/02/2026",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "n/d",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     },
+     {
+      "tipo": "total",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "Total",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     }
+    ]
+   },
+   "cambios": [
+    {
+     "fila": 0,
+     "celda": 0,
+     "texto": "1",
+     "motivo": "numero"
+    },
+    {
+     "fila": 0,
+     "celda": 1,
+     "texto": "03/01/2026",
+     "motivo": "formato"
+    },
+    {
+     "fila": 0,
+     "celda": 2,
+     "texto": "1,500",
+     "motivo": "formato"
+    },
+    {
+     "fila": 1,
+     "celda": 0,
+     "texto": "2",
+     "motivo": "numero"
+    },
+    {
+     "fila": 1,
+     "celda": 1,
+     "texto": "28/02/2026",
+     "motivo": "formato"
+    },
+    {
+     "fila": 1,
+     "celda": 2,
+     "texto": "2,500.5",
+     "motivo": "formato"
+    },
+    {
+     "fila": 2,
+     "celda": 0,
+     "texto": "3",
+     "motivo": "numero"
+    }
+   ]
+  },
+  {
+   "nombre": "celdas combinadas: un rowspan corre las columnas",
+   "tabla": {
+    "numerar": false,
+    "columnas": [
+     {
+      "formato": "",
+      "sumar": ""
+     },
+     {
+      "formato": "",
+      "sumar": ""
+     },
+     {
+      "formato": "",
+      "sumar": ""
+     }
+    ],
+    "filas": [
+     {
+      "tipo": "",
+      "encabezado": true,
+      "celdas": [
+       {
+        "texto": "Provincia",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "Distrito",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "Monto",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     },
+     {
+      "tipo": "",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "Huamanga",
+        "colspan": 1,
+        "rowspan": 2,
+        "simple": true
+       },
+       {
+        "texto": "Ayacucho",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "100",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     },
+     {
+      "tipo": "",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "Carmen Alto",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "50",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     },
+     {
+      "tipo": "subtotal",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "Subtotal",
+        "colspan": 2,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     },
+     {
+      "tipo": "",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "Huanta",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "Luricocha",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "25",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     },
+     {
+      "tipo": "subtotal",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "Subtotal",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     },
+     {
+      "tipo": "total",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "Total",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     }
+    ]
+   },
+   "cambios": [
+    {
+     "fila": 3,
+     "celda": 1,
+     "texto": "150",
+     "motivo": "suma"
+    },
+    {
+     "fila": 5,
+     "celda": 2,
+     "texto": "25",
+     "motivo": "suma"
+    },
+    {
+     "fila": 6,
+     "celda": 2,
+     "texto": "175",
+     "motivo": "suma"
+    }
+   ]
+  },
+  {
+   "nombre": "años y códigos de seis cifras no se suman sin total; con numerar en tabla vacía",
+   "tabla": {
+    "numerar": true,
+    "columnas": [
+     {
+      "formato": "",
+      "sumar": ""
+     },
+     {
+      "formato": "",
+      "sumar": ""
+     },
+     {
+      "formato": "",
+      "sumar": ""
+     }
+    ],
+    "filas": [
+     {
+      "tipo": "",
+      "encabezado": true,
+      "celdas": [
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "Año",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "Ubigeo",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     },
+     {
+      "tipo": "",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "2024",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "050101",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     },
+     {
+      "tipo": "",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     }
+    ]
+   },
+   "cambios": [
+    {
+     "fila": 0,
+     "celda": 0,
+     "texto": "N.°",
+     "motivo": "encabezado"
+    },
+    {
+     "fila": 1,
+     "celda": 0,
+     "texto": "1",
+     "motivo": "numero"
+    },
+    {
+     "fila": 2,
+     "celda": 0,
+     "texto": "2",
+     "motivo": "numero"
+    }
+   ]
+  },
+  {
+   "nombre": "una celda con varias líneas no se reformatea, pero sí se suma",
+   "tabla": {
+    "numerar": false,
+    "columnas": [
+     {
+      "formato": "",
+      "sumar": ""
+     },
+     {
+      "formato": "moneda",
+      "sumar": ""
+     }
+    ],
+    "filas": [
+     {
+      "tipo": "",
+      "encabezado": true,
+      "celdas": [
+       {
+        "texto": "Concepto",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "Monto",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     },
+     {
+      "tipo": "",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "a",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "1000",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": false
+       }
+      ]
+     },
+     {
+      "tipo": "",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "b",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "500",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     },
+     {
+      "tipo": "total",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "Total",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     }
+    ]
+   },
+   "cambios": [
+    {
+     "fila": 2,
+     "celda": 1,
+     "texto": "S/ 500.00",
+     "motivo": "formato"
+    },
+    {
+     "fila": 3,
+     "celda": 1,
+     "texto": "S/ 1,500.00",
+     "motivo": "suma"
+    }
+   ]
+  },
+  {
+   "nombre": "fórmulas: producto por fila, total y porcentaje del total",
+   "tabla": {
+    "numerar": false,
+    "columnas": [
+     {
+      "formato": "",
+      "sumar": ""
+     },
+     {
+      "formato": "",
+      "sumar": ""
+     },
+     {
+      "formato": "",
+      "sumar": ""
+     },
+     {
+      "formato": "moneda",
+      "sumar": ""
+     },
+     {
+      "formato": "porcentaje",
+      "sumar": ""
+     }
+    ],
+    "filas": [
+     {
+      "tipo": "",
+      "encabezado": true,
+      "celdas": [
+       {
+        "texto": "Concepto",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "Cantidad",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "Precio",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "Importe",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "Parte",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     },
+     {
+      "tipo": "",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "Cemento",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "120",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "32.5",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true,
+        "formula": "=B2*C2"
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true,
+        "formula": "=D2/D$5*100"
+       }
+      ]
+     },
+     {
+      "tipo": "",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "Fierro",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "40",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "58",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true,
+        "formula": "=B3*C3"
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true,
+        "formula": "=D3/D$5*100"
+       }
+      ]
+     },
+     {
+      "tipo": "",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "Arena",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "15",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "90",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true,
+        "formula": "=B4*C4"
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true,
+        "formula": "=D4/D$5*100"
+       }
+      ]
+     },
+     {
+      "tipo": "total",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "Total",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true,
+        "formula": "=SUMA(E:E)"
+       }
+      ]
+     }
+    ]
+   },
+   "cambios": [
+    {
+     "fila": 1,
+     "celda": 3,
+     "texto": "S/ 3,900.00",
+     "motivo": "formula",
+     "calculado": "S/ 3,900.00"
+    },
+    {
+     "fila": 1,
+     "celda": 4,
+     "texto": "51.52 %",
+     "motivo": "formula",
+     "calculado": "51.52 %"
+    },
+    {
+     "fila": 2,
+     "celda": 3,
+     "texto": "S/ 2,320.00",
+     "motivo": "formula",
+     "calculado": "S/ 2,320.00"
+    },
+    {
+     "fila": 2,
+     "celda": 4,
+     "texto": "30.65 %",
+     "motivo": "formula",
+     "calculado": "30.65 %"
+    },
+    {
+     "fila": 3,
+     "celda": 3,
+     "texto": "S/ 1,350.00",
+     "motivo": "formula",
+     "calculado": "S/ 1,350.00"
+    },
+    {
+     "fila": 3,
+     "celda": 4,
+     "texto": "17.83 %",
+     "motivo": "formula",
+     "calculado": "17.83 %"
+    },
+    {
+     "fila": 4,
+     "celda": 1,
+     "texto": "175",
+     "motivo": "suma"
+    },
+    {
+     "fila": 4,
+     "celda": 3,
+     "texto": "S/ 7,570.00",
+     "motivo": "suma"
+    },
+    {
+     "fila": 4,
+     "celda": 4,
+     "texto": "100 %",
+     "motivo": "formula",
+     "calculado": "100 %"
+    }
+   ]
+  },
+  {
+   "nombre": "fórmulas escritas en la celda, funciones y errores",
+   "tabla": {
+    "numerar": false,
+    "columnas": [
+     {
+      "formato": "",
+      "sumar": ""
+     },
+     {
+      "formato": "",
+      "sumar": ""
+     },
+     {
+      "formato": "",
+      "sumar": ""
+     }
+    ],
+    "filas": [
+     {
+      "tipo": "",
+      "encabezado": true,
+      "celdas": [
+       {
+        "texto": "A",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "B",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "Resultado",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     },
+     {
+      "tipo": "",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "10",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "4",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "=PROMEDIO(A2:B2)",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     },
+     {
+      "tipo": "",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "7",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "0",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "=A3/B3",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     },
+     {
+      "tipo": "",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "3",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "x",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "=SI(A4>2;\"alto\";\"bajo\")",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     },
+     {
+      "tipo": "",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "=MAX(A2:A4)+MIN(B2:B3)+CONTAR(A:A)+CONTARA(B:B)",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     },
+     {
+      "tipo": "",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "=REDONDEAR(2/3;2)&\" y \"&ABS(-5)",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     },
+     {
+      "tipo": "",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "=C7",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     },
+     {
+      "tipo": "",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "=ZZ1+NOEXISTE(1)",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     }
+    ]
+   },
+   "cambios": [
+    {
+     "fila": 1,
+     "celda": 2,
+     "texto": "7",
+     "motivo": "formula",
+     "formula": "=PROMEDIO(A2:B2)",
+     "calculado": "7"
+    },
+    {
+     "fila": 2,
+     "celda": 2,
+     "texto": "#DIV/0!",
+     "motivo": "formula",
+     "formula": "=A3/B3",
+     "calculado": "#DIV/0!"
+    },
+    {
+     "fila": 3,
+     "celda": 2,
+     "texto": "alto",
+     "motivo": "formula",
+     "formula": "=SI(A4>2;\"alto\";\"bajo\")",
+     "calculado": "alto"
+    },
+    {
+     "fila": 4,
+     "celda": 2,
+     "texto": "16",
+     "motivo": "formula",
+     "formula": "=MAX(A2:A4)+MIN(B2:B3)+CONTAR(A:A)+CONTARA(B:B)",
+     "calculado": "16"
+    },
+    {
+     "fila": 5,
+     "celda": 2,
+     "texto": "0.67 y 5",
+     "motivo": "formula",
+     "formula": "=REDONDEAR(2/3;2)&\" y \"&ABS(-5)",
+     "calculado": "0.67 y 5"
+    },
+    {
+     "fila": 6,
+     "celda": 2,
+     "texto": "#CICLO!",
+     "motivo": "formula",
+     "formula": "=C7",
+     "calculado": "#CICLO!"
+    },
+    {
+     "fila": 7,
+     "celda": 2,
+     "texto": "#REF!",
+     "motivo": "formula",
+     "formula": "=ZZ1+NOEXISTE(1)",
+     "calculado": "#REF!"
+    }
+   ]
+  },
+  {
+   "nombre": "una fórmula sobreescrita a mano deja de ser fórmula",
+   "tabla": {
+    "numerar": false,
+    "columnas": [
+     {
+      "formato": "",
+      "sumar": ""
+     },
+     {
+      "formato": "",
+      "sumar": ""
+     }
+    ],
+    "filas": [
+     {
+      "tipo": "",
+      "encabezado": true,
+      "celdas": [
+       {
+        "texto": "A",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "B",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       }
+      ]
+     },
+     {
+      "tipo": "",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "5",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "99",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true,
+        "formula": "=A2*2",
+        "calculado": "10"
+       }
+      ]
+     },
+     {
+      "tipo": "",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "6",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "=A3*3",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true,
+        "formula": "=A3*2",
+        "calculado": "12"
+       }
+      ]
+     },
+     {
+      "tipo": "",
+      "encabezado": false,
+      "celdas": [
+       {
+        "texto": "7",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true
+       },
+       {
+        "texto": "14",
+        "colspan": 1,
+        "rowspan": 1,
+        "simple": true,
+        "formula": "=A4*2",
+        "calculado": "14"
+       }
+      ]
+     }
+    ]
+   },
+   "cambios": [
+    {
+     "fila": 1,
+     "celda": 1,
+     "texto": "99",
+     "motivo": "formula",
+     "formula": "",
+     "calculado": ""
+    },
+    {
+     "fila": 2,
+     "celda": 1,
+     "texto": "18",
+     "motivo": "formula",
+     "formula": "=A3*3",
+     "calculado": "18"
+    }
+   ]
+  }
+ ],
+ "evaluaciones": [
+  {
+   "formula": "=1+2*3",
+   "resultado": 7
+  },
+  {
+   "formula": "=(1+2)*3",
+   "resultado": 9
+  },
+  {
+   "formula": "=2^3^2",
+   "resultado": 512
+  },
+  {
+   "formula": "=-2^2",
+   "resultado": 4
+  },
+  {
+   "formula": "=50%",
+   "resultado": 0.5
+  },
+  {
+   "formula": "=10/4",
+   "resultado": 2.5
+  },
+  {
+   "formula": "=\"a\"&\"b\"",
+   "resultado": "ab"
+  },
+  {
+   "formula": "=1<2",
+   "resultado": true
+  },
+  {
+   "formula": "=SUMA(1;2;3)",
+   "resultado": 6
+  },
+  {
+   "formula": "=sum(1,2)",
+   "resultado": 3
+  },
+  {
+   "formula": "=SI(0;1)",
+   "resultado": false
+  },
+  {
+   "formula": "=REDONDEAR(2.5)",
+   "resultado": 3
+  },
+  {
+   "formula": "=REDONDEAR(-2.5)",
+   "resultado": -3
+  },
+  {
+   "formula": "=1/0",
+   "resultado": "#DIV/0!"
+  },
+  {
+   "formula": "=(1",
+   "resultado": "#ERROR!"
+  },
+  {
+   "formula": "=FOO()",
+   "resultado": "#NOMBRE?"
+  }
+ ],
+ "desplazamientos": [
+  {
+   "formula": "=SUMA(B2:B9)+$C$3",
+   "eje": "fila",
+   "desde": 4,
+   "delta": 2,
+   "resultado": "=SUMA(B2:B11)+$C$3"
+  },
+  {
+   "formula": "=SUMA(B2:B9)",
+   "eje": "fila",
+   "desde": 1,
+   "delta": -1,
+   "resultado": "=SUMA(B2:B8)"
+  },
+  {
+   "formula": "=A1+B5",
+   "eje": "col",
+   "desde": 1,
+   "delta": 1,
+   "resultado": "=A1+C5"
+  },
+  {
+   "formula": "=B2+C2",
+   "eje": "col",
+   "desde": 1,
+   "delta": -1,
+   "resultado": "=#REF!+B2"
+  },
+  {
+   "formula": "=SUMA(B2:B9)",
+   "eje": "fila",
+   "desde": 8,
+   "delta": -2,
+   "resultado": "=SUMA(B2:B8)"
+  },
+  {
+   "formula": "=SUMA(B3:B4)",
+   "eje": "fila",
+   "desde": 2,
+   "delta": -2,
+   "resultado": "=SUMA(#REF!)"
+  },
+  {
+   "formula": "=SUMA(A1:D1)",
+   "eje": "col",
+   "desde": 1,
+   "delta": -1,
+   "resultado": "=SUMA(A1:C1)"
+  },
+  {
+   "formula": "=\"B2\"&B2",
+   "eje": "fila",
+   "desde": 0,
+   "delta": 1,
+   "resultado": "=\"B2\"&B3"
+  }
+ ],
+ "traslados": [
+  {
+   "formula": "=B2*C2",
+   "df": 1,
+   "dc": 0,
+   "resultado": "=B3*C3"
+  },
+  {
+   "formula": "=B2/$D$5",
+   "df": 3,
+   "dc": 0,
+   "resultado": "=B5/$D$5"
+  },
+  {
+   "formula": "=A$1+$A1",
+   "df": 2,
+   "dc": 2,
+   "resultado": "=C$1+$A3"
+  },
+  {
+   "formula": "=A1",
+   "df": -1,
+   "dc": 0,
+   "resultado": "=#REF!"
+  }
+ ],
+ "orientaciones": [
+  {
+   "nombre": "costos y beneficios del PL-2026-010: nueve columnas, la última con párrafos de 300 a 600 letras",
+   "filas": [
+    [
+     "Alternativa",
+     "Concepto",
+     "Naturaleza",
+     "Tipo",
+     "Quién",
+     "Monto anual (S/)",
+     "Desde el año",
+     "Años",
+     "Sustento"
+    ],
+    [
+     "A6. Ley nueva: estatuto del estudiante, con la defensa asignada a un órgano existente",
+     "Adecuación del reglamento interno al estatuto del estudiante",
+     "Monetario",
+     "Costo",
+     "Institutos y escuelas de educación superior, con su presupuesto institucional vigente",
+     "508 980",
+     "1",
+     "1",
+     "Escenario «Costo de la ley del estatuto de derechos de los estudiantes de educación superior no universitaria»; 998 instituciones × S/ 510 soles por institución (24 horas de personal existente × S/ 21,25); cantidad: supuesto sin fuente; costo unitario: supuesto sin fuente."
+    ],
+    [
+     "A6. Ley nueva: estatuto del estudiante, con la defensa asignada a un órgano existente",
+     "Registro nacional e informe anual al Congreso (MINEDU, DIGESUTPA)",
+     "Monetario",
+     "Costo",
+     "Ministerio de Educación, Dirección General de Educación Técnico-Productiva y Superior Tecnológica y Artística",
+     "42 500",
+     "1",
+     "10",
+     "Escenario «Costo de la ley del estatuto de derechos de los estudiantes de educación superior no universitaria»; 2 000 horas de personal existente al año × S/ 21,25 soles por hora (precio social); cantidad: supuesto sin fuente; costo unitario: supuesto sin fuente."
+    ]
+   ],
+   "ancho_que_pide": 1.309,
+   "apaisado": true
+  },
+  {
+   "nombre": "objetivos e indicadores del PL-2026-010: frases largas en «Objetivo» e «Indicador», tres palabras en «Plazo»",
+   "filas": [
+    [
+     "Objetivo",
+     "Indicador",
+     "Línea de base",
+     "Meta",
+     "Plazo",
+     "Fuente"
+    ],
+    [
+     "Que el estudiante de la educación superior no universitaria tenga un estatuto de derechos exigible, como el que la Ley 30220 da al universitario",
+     "Estudiantes amparados por un estatuto legal de derechos en el régimen no universitario",
+     "0 de 603 964",
+     "603 964",
+     "con la vigencia de la ley",
+     "ESCALE, Censo Escolar 2025, medida matricula_total de datafw; anual"
+    ],
+    [
+     "Someter la sanción al estudiante a debido procedimiento",
+     "Preceptos legales sobre faltas, sanciones y debido procedimiento del estudiante",
+     "0",
+     "los equivalentes al art. 101 de la Ley 30220",
+     "con la ley",
+     "Texto de la ley; en cada modificación"
+    ],
+    [
+     "Dar voz al estudiante en el gobierno de su institución",
+     "Instituciones con representación estudiantil en su órgano de gobierno",
+     "0 de 998",
+     "998",
+     "18 meses desde la entrada en vigor de la ley",
+     "Registro del MINEDU que esta ley ordena; anual"
+    ]
+   ],
+   "ancho_que_pide": 1.014,
+   "apaisado": true
+  },
+  {
+   "nombre": "instituciones por departamento del PL-2026-010: seis columnas de palabras cortas, cabe de pie",
+   "filas": [
+    [
+     "Departamento",
+     "Instituciones",
+     "Tecnológica",
+     "Pedagógica",
+     "Artística",
+     "Total"
+    ],
+    [
+     "Ayacucho",
+     "41",
+     "35",
+     "4",
+     "2",
+     "41"
+    ],
+    [
+     "Huancavelica",
+     "18",
+     "16",
+     "2",
+     "0",
+     "18"
+    ]
+   ],
+   "ancho_que_pide": 0.93,
+   "apaisado": false
+  },
+  {
+   "nombre": "dos columnas con una URL larguísima: el piso topado en 0,3 del ancho no la gira",
+   "filas": [
+    [
+     "Norma",
+     "Resultado"
+    ],
+    [
+     "Ley 30220",
+     "https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ]
+   ],
+   "ancho_que_pide": 0.395,
+   "apaisado": false
+  }
+ ]
+}

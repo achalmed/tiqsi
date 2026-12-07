@@ -127,11 +127,17 @@ class Cuentas:
 
 
 def ficha_cuenta(c: dict) -> dict:
-    """La cuenta como la da «identidad.v1».cuenta en todo anfitrión: {id, usuario, nombre_completo, nombres, cargo,
-    dni, rol, activo}."""
-    return {"id": c["id"], "usuario": c["usuario"], "nombre_completo": c.get("nombre") or c["usuario"],
-            "nombres": c.get("nombres", ""), "cargo": c.get("cargo", ""), "dni": c.get("dni", ""), "rol": c["rol"],
-            "activo": bool(c.get("activo", True))}
+    """La cuenta como la da «identidad.v1».cuenta en todo anfitrión: {id, usuario, nombre, nombre_completo, nombres,
+    cargo, cargo_vigente, dni, rol, activo, es_administrador, puede_escribir, es_invitado}. Desde el 2026-11-12 también
+    las claves que el motor de órdenes del chat lee de Qillqa (`app/plataforma.py::_ficha_cuenta`), derivadas aquí de
+    `rol` y `activo`, para que un módulo que corre solo decida igual: los dos permisos exigen la cuenta activa;
+    `es_invitado` solo dice el rol. El anfitrión mínimo no tiene cargo por rol: el vigente es el propio."""
+    activo, rol = bool(c.get("activo", True)), c["rol"]
+    nombre = c.get("nombre") or c["usuario"]
+    return {"id": c["id"], "usuario": c["usuario"], "nombre": nombre, "nombre_completo": nombre,
+            "nombres": c.get("nombres", ""), "cargo": c.get("cargo", ""), "cargo_vigente": c.get("cargo", ""),
+            "dni": c.get("dni", ""), "rol": rol, "activo": activo, "es_administrador": activo and rol == "administrador",
+            "puede_escribir": activo and rol != "invitado", "es_invitado": rol == "invitado"}
 
 
 def _persona(c: dict) -> SimpleNamespace:
@@ -177,9 +183,15 @@ def crear_app(modulos: list[Manifiesto], *, nombre: str, secreto: str, cuentas: 
     async def cuentas() -> list[dict]:
         return [ficha_cuenta(c) for c in registro.todas()]
 
+    async def por_usuario(nombre_usuario: str) -> dict | None:
+        """La cuenta con ese nombre de usuario (sin mayúsculas ni espacios de sobra), como en Qillqa; None si no existe."""
+        nombre = str(nombre_usuario or "").strip().lower()
+        c = next((x for x in registro.todas() if nombre and x["usuario"].lower() == nombre), None)
+        return ficha_cuenta(c) if c else None
+
     anfitrion = Anfitrion(nombre, puertos={
         "identidad.v1": SimpleNamespace(usuario_actual=usuario_actual, solo_administrador=solo_administrador, persona=persona,
-                                        cuenta=cuenta, cuentas=cuentas, de_ficha=de_ficha),
+                                        cuenta=cuenta, cuentas=cuentas, de_ficha=de_ficha, por_usuario=por_usuario),
         **(puertos or {}),
     }, dependencias={marcadores.usuario_actual: usuario_actual, marcadores.solo_administrador: solo_administrador})
     anfitrion.registrar(modulos)

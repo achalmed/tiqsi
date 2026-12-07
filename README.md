@@ -12,7 +12,7 @@ Es la base de [Qillqa](https://github.com/achalmed/qillqa) y sus módulos (Qillq
 chat, la Mesa de Partes…), cada uno en su repositorio.
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -e '.[pruebas]'
+/usr/bin/python3 -m venv .venv && .venv/bin/pip install -e '.[pruebas]'
 .venv/bin/python -m pytest -q tests
 ```
 
