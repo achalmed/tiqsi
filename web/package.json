@@ -14,10 +14,15 @@
     "./editor": "./src/editor/index.ts",
     "./editor/barra": "./src/editor/barra.tsx",
     "./editor/*": "./src/editor/*",
+    "./copias-telegram": "./src/copiasTelegram.ts",
+    "./copiasTelegram": "./src/copiasTelegram.ts",
     "./apa": "./src/apa.ts",
     "./ruta": "./src/rutaPura.ts",
     "./rotulos": "./src/rotulos.ts",
-    "./sesion": "./src/sesion.ts"
+    "./sesion": "./src/sesion.ts",
+    "./copia-telegram": "./src/copiaTelegram.tsx",
+    "./adhesivas": "./src/adhesivas.tsx",
+    "./adhesivas/puras": "./src/adhesivasPuras.ts"
   },
   "peerDependencies": {
     "@emotion/react": "^11",

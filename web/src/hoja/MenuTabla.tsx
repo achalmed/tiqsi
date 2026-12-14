@@ -409,6 +409,7 @@ function acciones(ed: Editor | null, avisar: (t: string) => void, setDialogo: (d
       { texto: 'Filas alternas con fondo tenue', marcado: estilo === 'cebra', accion: hacer((e) => ponerAtributosTabla(e, { estilo: 'cebra' })) },
       { texto: 'Encabezado con fondo', marcado: estilo === 'realce', accion: hacer((e) => ponerAtributosTabla(e, { estilo: 'realce' })) },
       { texto: 'Encabezado con fondo y filas alternas', marcado: estilo === 'completo', accion: hacer((e) => ponerAtributosTabla(e, { estilo: 'completo' })) },
+      { texto: 'Como en Consolidados: cabecera gris y líneas finas', marcado: estilo === 'datos', accion: hacer((e) => ponerAtributosTabla(e, { estilo: 'datos' })) },
       { texto: 'Centrar el texto de arriba abajo', marcado: t.table.attrs.vertical === 'centro', accion: hacer((e) => ponerAtributosTabla(e, { vertical: t.table.attrs.vertical === 'centro' ? '' : 'centro' })) },
       // La orientación de la página del cuadro (2026-12-02): automática, horizontal o vertical. En automática se ve qué
       // decidió la medida del contenido, que es la misma del PDF (orientacionTabla.ts). Va en el menú y no en un aviso

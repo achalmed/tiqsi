@@ -96,7 +96,8 @@ export const TablaRotulada = Table.extend({
       },
       lineas: texto('lineas'),
       // El estilo de la tabla (2026-11-12): '' (el institucional de siempre), 'cebra' (filas alternas con fondo tenue),
-      // 'realce' (el encabezado con fondo) o 'completo' (los dos). `vertical`: 'centro' centra el texto de arriba abajo.
+      // 'realce' (el encabezado con fondo), 'completo' (los dos) o 'datos' (2026-12-07, el de Consolidados: cabecera
+      // gris y líneas finas). `vertical`: 'centro' centra el texto de arriba abajo.
       estilo: texto('estilo'),
       vertical: texto('vertical'),
       // La orientación de la PÁGINA del cuadro (2026-12-02): '' (automático: la decide el ancho que pide su contenido,

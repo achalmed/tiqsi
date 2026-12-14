@@ -3,3 +3,6 @@ __pycache__/
 .pytest_cache/
 build/
 dist/
+
+# Los worktrees de las sesiones del asistente no son del proyecto.
+.claude/

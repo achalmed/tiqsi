@@ -222,20 +222,30 @@ export interface TemaParaMarcos {
   paletaOscura: Record<string, string>
   fuente: string
   /** El aviso breve del anfitrión («Exportado»), si lo tiene. */
-  avisoBreve?: (texto: string) => void
+  avisoBreve?: (texto: string, accion?: AccionAviso) => void
 }
+
+/** Lo que un aviso breve deja hacer de un toque: casi siempre «Deshacer». */
+export interface AccionAviso {
+  etiqueta: string
+  alHacer: () => void
+}
+
+/** El aviso breve del anfitrión, con su «Deshacer» si la acción tiene vuelta atrás. Sin anfitrión que lo pinte, nada. */
+export const avisoBreve = (texto: string, accion?: AccionAviso): void =>
+  (anfitrionWeb().servicios?.['avisos.breve'] as ((t: string, a?: AccionAviso) => void) | undefined)?.(texto, accion)
 
 const FUENTE_SISTEMA = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
 
 export function temaParaMarcos(anfitrion: AnfitrionWeb): TemaParaMarcos {
   const modo = anfitrion.modo ?? 'claro'
-  const aviso = anfitrion.servicios?.['avisos.breve'] as ((texto: string) => void) | undefined
+  const aviso = anfitrion.servicios?.['avisos.breve'] as ((texto: string, accion?: AccionAviso) => void) | undefined
   return {
     modo,
     paleta: anfitrion.paleta,
     paletaOscura: anfitrion.paletaOscura ?? (modo === 'oscuro' ? anfitrion.paleta : PALETA_NEUTRA_OSCURA),
     fuente: anfitrion.fuente ?? FUENTE_SISTEMA,
-    avisoBreve: aviso ? (texto: string) => aviso(texto) : undefined,
+    avisoBreve: aviso ? (texto: string, accion?: AccionAviso) => aviso(texto, accion) : undefined,
   }
 }
 
@@ -396,11 +406,19 @@ export const definirModuloWeb = (m: ModuloWeb): ModuloWeb => m
 export { MenuTabla, copiarTabla, descargarExcel, descargarTexto, tablaCsv, tablaHtml, tablaMarkdown, tablaTsv } from './tabla'
 export type { Celda, TablaExportable } from './tabla'
 // Los gráficos en SVG (2026-11-08): barras y series en el tiempo, con descarga PNG/SVG y copia de la imagen.
-export { AccionesGrafico, GraficoBarras, GraficoTemporal } from './grafico'
+export { AccionesGrafico, GraficoBarras, GraficoTemporal, ListaBarras } from './grafico'
 export type { Barra } from './grafico'
 // La lista de catálogo (2026-11-08): la forma común de ofrecer muchas cosas entre las que elegir; nunca una nube de pastillas.
+export { CuadroCursor, LineasCuadro, resaltar, turno, useCuadro } from './cursor'
+export { CURVA, Cuenta, DURA, entrada, imagenInclinada, levantar, sinMovimiento } from './movimiento'
+// El mosaico (2026-12-13): las superficies claras y de tinta, la franja de título y las cifras que filtran (mosaico.tsx).
+export { Anillo, BotonRedondo, CapsulaCifra, CifraEnLinea, FICHA, FICHA_MENOR, FilaTeselas, FranjaTitulo, LineaContexto, SOMBRA, TINTA, TarjetaTinta, Tesela,
+  VacioFicha, aTinta, caben, filaElegida, filaVelo, parteDe, partesVisibles } from './mosaico'
+export type { FilaTinta, ParteContexto } from './mosaico'
 export { ListaCatalogo } from './catalogo'
 export type { ItemCatalogo } from './catalogo'
+export { ANCHO_RIEL, AsaLista, BotonRecoger, PestanaPanel, RielLista, panelRecogido, usePanelRecogido } from './recoger'
+export type { LadoPanel } from './recoger'
 
 // La barra de desplazamiento sutil (2026-11-09): el estilo global de cada tema y la columna que se desplaza por su cuenta.
 export { BarraPagina, Desplazable, SIN_BARRA, altoMarco, barraSutilGlobal, barraVertical, useAltoHastaAbajo, useAltoMarco } from './desplazable'

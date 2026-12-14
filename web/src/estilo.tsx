@@ -16,6 +16,8 @@
  *     Edison: «interactivo, intuitivo, limpio y fácil de usar tanto en celular, tableta y PC»): la cifra que se toca para
  *     filtrar, el selector de pocas opciones, el campo de búsqueda redondeado, el estado vacío y la inicial de un nombre.
  *     Reemplazan a las filas de pastillas y a las cajas de indicadores; nada en mayúsculas sostenidas.
+ *   · `MarcaCopiaTelegram` (2026-12-07) — en la línea tenue de una fila de lista: si ese registro tiene su
+ *     mensaje en el grupo de Telegram, si lo tuvo y se quitó, o si nunca salió (`copiasTelegram.ts`).
  *
  * Es una entrada aparte (`@qillqa/tiqsi/estilo`) para que el contrato (`@qillqa/tiqsi`), que el anfitrión carga al
  * arrancar, no arrastre MUI: los colores salen de `PALETA`, que se lee al pintar. Solo usa las piezas básicas de MUI
@@ -34,6 +36,8 @@ import Stack from '@mui/material/Stack'
 import Tooltip from '@mui/material/Tooltip'
 import Typography from '@mui/material/Typography'
 import { ThemeProvider, createTheme } from '@mui/material/styles'
+import { Cuenta } from './movimiento'
+import { ROTULOS, detalleDeCopias, estadoDeCopias, type CopiaTelegram } from './copiasTelegram'
 import { ContextoPaleta, PALETA, paletaOscura, temaOscuroDelAnfitrion } from './index'
 import { ventanaZen } from './ventana'
 
@@ -235,8 +239,11 @@ export function Iniciales({ nombre, resaltado, tam = 36 }: { nombre: string; res
 
 /** Una cifra que se toca para filtrar (o para ir a su lista): el número arriba, la etiqueta abajo; activa, en el acento.
  *  `detalle` es la línea tenue de debajo, si hace falta. Sin `alPulsar`, es solo una cifra. */
-export function Cifra({ valor, etiqueta, detalle, activa, alPulsar, color, titulo }: {
+export function Cifra({ valor, etiqueta, detalle, activa, alPulsar, color, titulo, formato }: {
   valor: number | string; etiqueta: string; detalle?: string; activa?: boolean; alPulsar?: () => void; color?: string; titulo?: string
+  /** Cómo se escribe el número mientras cuenta (2026-12-13, la Rendición: dinero). La cuenta va en enteros: quien muestra
+   *  céntimos pasa los céntimos en `valor` y aquí los vuelve soles. */
+  formato?: (v: number) => string
 }) {
   // El detalle va en un Tooltip y no en `title` (2026-11-13, celular): `title` no sale nunca al tocar; con
   // `enterTouchDelay` 0 basta un toque (y la cifra sin `alPulsar`, deshabilitada, lo recibe por su envoltorio).
@@ -246,7 +253,7 @@ export function Cifra({ valor, etiqueta, detalle, activa, alPulsar, color, titul
       sx={{ flexShrink: 0, minWidth: 64, maxWidth: '100%', flexDirection: 'column', alignItems: 'flex-start', textAlign: 'left', px: 1.25, py: 0.5, borderRadius: 2,
         bgcolor: activa ? `${PALETA.acento}14` : 'transparent', '&.Mui-disabled': { color: 'inherit' },
         '&:hover': { bgcolor: alPulsar ? (activa ? `${PALETA.acento}1F` : 'action.hover') : 'transparent' } }}>
-      <Typography component="span" sx={{ fontSize: 16, fontWeight: 700, lineHeight: 1.2, fontVariantNumeric: 'tabular-nums', color: activa ? PALETA.acento : color ?? 'text.primary' }}>{valor}</Typography>
+      <Typography component="span" sx={{ fontSize: 16, fontWeight: 700, lineHeight: 1.2, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap', color: activa ? PALETA.acento : color ?? 'text.primary' }}>{typeof valor === 'number' ? <Cuenta n={valor} formato={formato} /> : valor}</Typography>
       <Typography component="span" variant="caption" sx={{ lineHeight: 1.25, color: activa ? PALETA.acento : 'text.secondary', overflowWrap: 'anywhere' }}>{etiqueta}</Typography>
       {detalle && <Typography component="span" sx={{ fontSize: 11, lineHeight: 1.25, color: 'text.disabled', display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{detalle}</Typography>}
     </ButtonBase>
@@ -307,5 +314,67 @@ export function Vacio({ icono, titulo, texto, accion }: { icono?: ReactNode; tit
       {texto && <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 360 }}>{texto}</Typography>}
       {accion}
     </Box>
+  )
+}
+
+/**
+ * ¿ESTE REGISTRO TIENE SU MENSAJE EN EL GRUPO DE TELEGRAM? — la marca de una fila de lista (2026-12-07; lo
+ * puro y el porqué, en `copiasTelegram.ts`). Va al final de la línea tenue de los datos secundarios, en su
+ * mismo peso y SIN encogerse, para que quede alineada de fila en fila: así se recorre la lista de un vistazo
+ * y se ve de cuáles se fue el mensaje.
+ *
+ *   `con_copia`  el avioncito apagado: el mensaje está en el grupo (lo normal, y por eso no llama).
+ *   `quitada`    el avioncito TACHADO y en tinta: voló y ya no está, que es lo que hay que notar.
+ *   `sin_copia`  una raya apagada, como una celda vacía: nunca salió, así que no hay avión que pintar.
+ *
+ * El avioncito y no un punto (2026-12-07, Edison: «ese punto puede tener comportamiento tipo whatsapp,
+ * vistos de whatsapp pero con logito de telegram… que cambie de acuerdo a su estado»): la misma idea de los
+ * vistos de WhatsApp —un signo diminuto al final de la línea que dice qué fue del mensaje—, con la silueta
+ * del avión de Telegram en vez de las palomitas. Va dibujado a mano en `<svg>` y no con un icono de MUI,
+ * por lo que dice la cabecera de este archivo: lo que el anfitrión no usa llega crudo y la página no abre.
+ *
+ * Solo el SIGNO, de 11 px: con las palabras («quitado del grupo») la fila de la Mesa de Partes apretaba lo
+ * demás y partía palabras a la mitad (visto en pantalla el 2026-12-07, lista de 400 px). Lo que dice cada
+ * signo está al pasar el ratón o al mantener el dedo; una lista ancha puede pedir `palabras`.
+ *
+ * Sin el dato no se pinta nada (ni la raya): una fila no debe decir «sin copia» cuando lo que pasa es que el
+ * chat no contestó.
+ */
+/** La silueta del avión de Telegram en una caja de 24×24: punta a la derecha, la muesca de la cola abajo. */
+const AVION = 'M21.6 4.1 2.5 11.5c-.6.2-.6 1 0 1.2l4.9 1.6 1.7 5.3c.2.6 1 .7 1.3.2l2.4-2.9 4.9 3.6c.5.4 1.2.1 1.3-.5l3-15.1c.1-.6-.5-1-1-.8z'
+
+export function MarcaCopiaTelegram({ copias, fecha, palabras, sx }: {
+  copias: CopiaTelegram[] | null | undefined
+  /** Cómo se escribe una fecha ISO en el detalle (cada módulo tiene la suya). */
+  fecha?: (iso: string) => string
+  /** El rótulo junto al signo; solo donde sobre ancho (una lista a pantalla completa, una ficha). */
+  palabras?: boolean
+  sx?: object
+}) {
+  const copia = estadoDeCopias(copias)
+  if (!copia) return null
+  const quitada = copia.estado === 'quitada'
+  const sinCopia = copia.estado === 'sin_copia'
+  return (
+    <Tooltip title={detalleDeCopias(copia, fecha)} disableInteractive>
+      <Box component="span" aria-label={ROTULOS[copia.estado]} sx={{
+        display: 'inline-flex', alignItems: 'center', gap: 0.5, flexShrink: 0, whiteSpace: 'nowrap',
+        // La altura de un renglón, para que el signo quede en la primera línea y no a media fila.
+        minHeight: '1.4em',
+        // La tinta la lleva lo que hay que notar: lo normal (está, o nunca estuvo) se apaga; el hueco, no.
+        color: quitada ? 'text.secondary' : 'text.disabled', fontWeight: quitada ? 600 : 400, ...sx,
+      }}>
+        {sinCopia
+          // La celda vacía de siempre: se preguntó y no hay copia (no es que no se sepa).
+          ? <Box component="span" aria-hidden sx={{ width: 7, height: '1px', bgcolor: 'currentColor' }} />
+          : <Box component="svg" aria-hidden viewBox="0 0 24 24" sx={{ width: 11, height: 11, flex: '0 0 auto', display: 'block' }}>
+              <path fill="currentColor" d={AVION} />
+              {/* Tachado: la misma tinta, cruzando el avión A CONTRAPELO de su eje (de arriba-izquierda a abajo-derecha).
+                  Al revés seguía la línea del ala y no se leía como tachadura. Dice «ya no está» sin color de alarma. */}
+              {quitada && <path stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" d="M3.5 3.5 20.5 20.5" />}
+            </Box>}
+        {palabras && ROTULOS[copia.estado]}
+      </Box>
+    </Tooltip>
   )
 }

@@ -6,6 +6,101 @@ estado: activo
 
 ## [Unreleased]
 
+- **El mosaico se acomoda a cada pantalla** (2026-12-13). `FranjaTitulo` gana tres formas: `portada` (la del Inicio,
+  con el saludo grande), `compacta` (para la pantalla que es sobre todo una lista) y `apilada` (el título arriba y las
+  acciones debajo, en paneles angostos). `Tesela` acepta `aviso` (ámbar: algo espera revisión, sin ser un error),
+  `BotonRedondo` entrega el evento del toque, se exporta `SOMBRA` y una pieza en tinta respeta «menos movimiento»
+  aunque también lleve la entrada escalonada.
+
+- **El mosaico: las piezas con que cada módulo arma su pantalla** (`web/src/mosaico.tsx`, 2026-12-13). Nacieron en el
+  Inicio de Qillqa y ahora son comunes: las superficies `FICHA`, `FICHA_MENOR` y `TINTA` (fondo de tinta y letra de
+  papel, que se invierte sola en la apariencia oscura), `FranjaTitulo` (rótulo, título grande, línea de contexto con
+  cifras y la derecha libre para el buscador o la acción principal; se compacta en el celular y en un panel angosto),
+  `TarjetaTinta` (la cifra que manda con su desglose en barras finas que filtran), `Tesela` y `FilaTeselas` (el resumen
+  de una lista, que filtra), `CapsulaCifra`, `CifraEnLinea`, `Anillo`, `BotonRedondo`, `VacioFicha`, y los estilos
+  `aTinta`, `filaVelo` y `filaElegida`. Solo usan tokens del tema: valen también dentro de `SiempreOscuro`. Lo puro
+  (`mosaicoPuro.ts`: qué parte de un total es una cifra, si un desglose cabe en su total, qué cifras entran en la
+  línea de contexto) tiene sus pruebas en `web/pruebas/mosaico.test.ts`.
+- **Los gráficos responden al cursor: una pieza común** (`web/src/cursor.tsx`, 2026-12-13). `resaltar` deja en tinta
+  plena la marca (barra, punto, tramo) que está bajo el cursor, el foco del teclado o el dedo y baja las demás a un
+  tercio; `CuadroCursor` es el cuadro oscuro pequeño con la categoría y su valor, y `useCuadro` lo coloca en un gráfico
+  que no trae su propia ayuda. Las marcas entran una sola vez (`crece-x`, `crece-y`, `traza`, con `turno`) y todo se
+  apaga con `prefers-reduced-motion`. Es CSS de pantalla: el SVG que se exporta no lleva nada de esto.
+- **`GraficoBarras` y `GraficoTemporal` en tinta, finos e interactivos** (`web/src/grafico.tsx`, 2026-12-13). Barras de
+  8 px con la mayor en tinta y el resto tenue, columnas de 56 px como mucho, cifras tabulares, cuadro con el valor al
+  pasar y Tab, Intro o espacio con el teclado. El relleno por defecto pasa del azul del acento a la tinta del anfitrión,
+  también en la imagen exportada; quien pase `relleno` conserva el suyo.
+- **`ListaBarras`** (`web/src/grafico.tsx`, 2026-12-13): un ranking como lista, con el nombre a la izquierda, el valor a
+  la derecha en cifras tabulares y una barra fina que crece al entrar; en un contenedor angosto la barra baja a su
+  propio renglón.
+
+- **`Cifra` acepta `formato`** (`web/src/estilo.tsx`, 2026-12-13): la ficha puede contar en céntimos y mostrarse como
+  dinero (lo usa la rendición de Yupay); el número no se parte en dos renglones.
+
+- **`entrada` ya no anula a `levantar`** (`web/src/movimiento.tsx`, 2026-12-13): la entrada declaraba su fotograma
+  final y se quedaba aplicada (`both`), así que la animación ya terminada mandaba sobre `transform` y la tarjeta no se
+  levantaba al pasar el cursor (medido en la lista de semanas y en Proyectos de ley). Ahora solo declara la partida y
+  usa `backwards`: al terminar, el elemento vuelve a sus propios estilos (también su opacidad, si la tiene).
+
+- **`imagenInclinada` y una `Cuenta` que no baja de cero** (`web/src/movimiento.tsx`, 2026-12-13):
+  `imagenInclinada(ev)` pone como imagen del arrastre una copia inclinada de la tarjeta (respeta «reducir
+  movimiento»), para que todo tablero arrastre igual; `<Cuenta>` ya no pinta un número negativo en su primer cuadro.
+
+- **`Cifra` cuenta hasta su valor** (2026-12-13): el número de una `Cifra` se pinta con `<Cuenta>`, así que toda
+  franja de cifras de los módulos se anima igual y respeta «reducir movimiento» (`web/src/estilo.tsx`).
+
+- **El movimiento común** (`web/src/movimiento.tsx`, 2026-12-13): `entrada(orden)` para lo que llega a la pantalla,
+  `levantar` para una tarjeta en la que se hace clic y `<Cuenta n>` para una cifra que cuenta hasta su valor; respetan
+  «reducir movimiento». Y `avisoBreve(texto, accion?)`: el aviso breve del anfitrión con su «Deshacer».
+- **Un solo botón de ocultar y mostrar** (2026-12-13, Edison: «hay varios íconos de abrir y cerrar, debe ser homogéneo
+  en todos los módulos»). `BotonRecoger` y `PestanaPanel` aceptan `lado="arriba"` para una barra que se recoge hacia
+  arriba, y llegan `AsaLista`, `RielLista` y `ANCHO_RIEL` para una lista con su detalle al lado: el asa va sobre la
+  línea que las separa y el riel queda en lugar de la lista (`web/src/recoger.tsx`).
+
+- **Notas adhesivas, una pieza para todos los módulos** (2026-12-13). `<NotasAdhesivas entidad="persona:5" />`
+  (`web/src/adhesivas.tsx`, `@qillqa/tiqsi/adhesivas`) pinta los apuntes pegados a un registro por su clave del mapa, y
+  con `variante="icono"` los deja tras un icono con su número. Papel pastel con borde fino, una línea tenue con quién,
+  cuándo y para quién, y el editor en su sitio: seis papeles, «Solo para mí» o «Compartida», «Fijar arriba» y
+  «Recordar el…». Las guarda el anfitrión por sus servicios `adhesivas.*`; sin ellos, o si fallan, la pieza no pinta
+  nada. Lo puro (tonos en claro y oscuro, fechas, la línea) está en `web/src/adhesivasPuras.ts`, con su prueba de
+  contraste (`web/pruebas/adhesivas.test.ts`).
+
+- **Recoger un panel lateral** (2026-12-11, Edison: «ocultar y mostrar secciones… en todos los módulos»): `usePanelRecogido(clave)` recuerda en el aparato si una columna está
+  oculta; `BotonRecoger` la recoge desde su encabezado y `PestanaPanel` la devuelve (`web/src/recoger.tsx`).
+- **La tabla «Como en Consolidados»** (2026-12-07). Es un estilo nuevo del menú de la tabla (`estilo: 'datos'`): la
+  cabecera sobre el gris de superficie con una línea más firme debajo, una línea fina entre filas, sin rayas verticales
+  y con cifras tabulares, como la tabla de Consolidados. El PDF lo compone el serializador de qillqasqa. De paso,
+  «Encabezado con fondo» deja el tinte vino de la identidad antigua y usa el mismo gris que ya tenía en el PDF.
+
+- **La marca de la copia en el grupo de Telegram, para cualquier lista** (2026-12-07). El 2026-12-07 alguien marcó en
+  Telegram Desktop la casilla de moderación que borra TODOS los mensajes de un bot, y en el sistema que lo usaba nadie
+  pudo decir después de qué registros se había ido el aviso. `copiasTelegram.ts` reduce las copias que sirve el chat
+  («conversaciones.v1», `copias_telegram`) a uno de tres estados —está en el grupo, lo tuvo y se quitó, nunca salió— y
+  `MarcaCopiaTelegram` (en `@qillqa/tiqsi/estilo`) lo dibuja en la línea tenue de una fila: un punto apagado, un ARO
+  HUECO en tinta, o una raya apagada. Sin pastillas, sin colores y sin emojis; el detalle (tema, mensaje y fecha) va en
+  el rótulo emergente, porque con las palabras puestas la fila de la Mesa de Partes apretaba lo demás y a 375 px el
+  borde cortaba la marca (visto en pantalla ese mismo día). Una lista ancha puede pedirlas con `palabras`.
+  **Sin el dato no se pinta nada**: `estadoDeCopias(undefined)` es `null` (no se sabe) y `estadoDeCopias([])` es «nunca
+  salió». Un hueco en la fila mentiría cuando lo que pasa es que el chat no contestó. La entrada se llama `@qillqa/tiqsi/copias-telegram`,
+  como las demás del paquete (minúsculas y guion), con `./copiasTelegram` dejado como alias del mismo archivo para no
+  romper un import que haya quedado por ahí.
+
+- **La línea que gobierna desde la ficha la copia de un aviso en Telegram** (2026-12-07). El 2026-12-07, al querer
+  borrar UN aviso del bot desde Telegram Desktop, «Delete all from Qillqa» borró TODOS los mensajes del bot del grupo;
+  ese menú es de Telegram y no se puede cambiar, así que lo que el sistema manda al grupo se gobierna desde la ficha
+  del registro. La pieza compartida es `web/src/copiaTelegram.tsx` (`@qillqa/tiqsi/copia-telegram`): una línea de texto
+  tenue que dice en qué tema está el aviso y desde cuándo —o que se quitó, o que nunca salió— y dos acciones escritas,
+  **Quitar de Telegram** (con confirmación; no toca nada del sistema) y **Volver a enviar** (vista previa editable y la
+  opción de citar un aviso anterior). Vive aquí porque la montan tres fichas de tres repos —documento, actividad,
+  recibido— contra cuatro endpoints `…/telegram` que cada módulo pone sobre su propia base; lo único que recibe es esa
+  base, el nombre de lo que se anuncia y si quien mira puede escribir. El peso normal y las minúsculas de las acciones
+  van en la pieza, no en el tema: la montan también las ventanas sueltas de los módulos, que no traen el tema de
+  Qillqa. Si el anfitrión es de otra versión, la línea lo dice y deja las acciones apagadas, nunca da error.
+  **La línea habla de la ÚLTIMA copia**: volver a enviar no retira el aviso anterior (ese es su punto), así que
+  un registro reenviado tiene más de una copia viva; se ordenan de la más nueva a la más vieja y, si queda
+  alguna más, se dice («y una copia anterior»), para que quitar una y que la línea siga diciendo «en el grupo»
+  no parezca un fallo.
+
 - **Las notas al pie vuelven a numerarse en el editor** (2026-12-03). Todas salían «1». El contador CSS vivía bajo la
   clave `'& .ProseMirror'` de `estiloContenido`, y quien usa esos estilos añade casi siempre su propia clave
   `'& .ProseMirror'` con el alto y la letra: en JavaScript la segunda reemplaza la primera entera, así que el

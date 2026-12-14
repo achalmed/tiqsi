@@ -222,6 +222,12 @@ export const estiloContenido = {
     counterIncrement: 'nota', fontSize: 0, '&::after': { content: 'counter(nota)', fontSize: '0.75rem' } },
   // Citas enlazadas (extensiones/Referencia.ts): texto normal con un subrayado tenue.
   '& .ProseMirror span.referencia': { borderBottom: '1px dotted', borderColor: 'primary.main', bgcolor: 'action.hover', borderRadius: '2px', px: '1px' },
+  // De una sola palabra («OF-0284»), entera en su renglón: el guion no la parte (2026-12-13).
+  '& .ProseMirror span.referencia-corta': { whiteSpace: 'nowrap' },
+  // La cita de un documento que ya se envió: en el verde de «enviado» y con su visto (2026-12-13). El visto es del
+  // estilo, no del texto: copiar o contar palabras ven solo el número.
+  '& .ProseMirror span.referencia-enviada': { color: PALETA.enviado, borderColor: PALETA.enviado,
+    '&::after': { content: '"✓"', fontWeight: 700, marginLeft: '0.2em' } },
   '& .ProseMirror hr.salto-pagina': {
     border: 0, borderTop: '1px dashed', borderColor: 'text.disabled', my: 2, position: 'relative', overflow: 'visible',
     '&::after': { content: '"salto de página"', position: 'absolute', top: -9, left: '50%', transform: 'translateX(-50%)', px: 1, fontSize: 11, color: 'text.disabled', bgcolor: 'background.paper' },

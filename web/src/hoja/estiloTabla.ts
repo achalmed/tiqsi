@@ -32,7 +32,16 @@ export const estiloTabla = {
   '& .ProseMirror [data-fondo="rojo"]': { bgcolor: '#fbd5d5' },
   '& .ProseMirror [data-fondo="azul"]': { bgcolor: '#d6e6fa' },
   '& .ProseMirror table[data-estilo="cebra"] tr:nth-of-type(even) > td:not([data-fondo]), & .ProseMirror table[data-estilo="completo"] tr:nth-of-type(even) > td:not([data-fondo])': { bgcolor: 'rgba(127,127,127,0.07)' },
-  '& .ProseMirror table[data-estilo="realce"] th, & .ProseMirror table[data-estilo="completo"] th': { bgcolor: 'rgba(120,30,40,0.12)' },
+  // El encabezado con fondo, en el gris de superficie (2026-12-07: era un tinte vino de la identidad antigua; el PDF ya lo
+  // ponía en gris).
+  '& .ProseMirror table[data-estilo="realce"] th, & .ProseMirror table[data-estilo="completo"] th': { bgcolor: PALETA.superficieMedia },
+  // «Como en Consolidados» (2026-12-07, Edison: las tablas ya tienen su diseño): la cabecera sobre el gris de superficie
+  // con una línea más firme debajo, una línea fina entre filas, sin rayas verticales ni marco, y las cifras tabulares.
+  '& .ProseMirror table[data-estilo="datos"]': { fontVariantNumeric: 'tabular-nums' },
+  '& .ProseMirror table[data-estilo="datos"] td, & .ProseMirror table[data-estilo="datos"] th': {
+    borderLeft: 'none', borderRight: 'none', borderTop: 'none', borderBottom: '1px solid', borderBottomColor: PALETA.borde,
+  },
+  '& .ProseMirror table[data-estilo="datos"] th': { bgcolor: PALETA.superficieMedia, borderBottomColor: PALETA.bordeFuerte, fontWeight: 600 },
   '& .ProseMirror table[data-vertical="centro"] td, & .ProseMirror table[data-vertical="centro"] th': { verticalAlign: 'middle' },
   '& .ProseMirror tr[data-tipo] > td, & .ProseMirror tr[data-tipo] > th': { fontWeight: 600, bgcolor: PALETA.superficieTenue },
   '& .ProseMirror tr[data-tipo="total"] > td': { borderTop: '2px solid', borderTopColor: 'text.secondary' },
