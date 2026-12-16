@@ -143,17 +143,29 @@ export const Desplazable = forwardRef<HTMLDivElement, PropsDesplazable>(function
   const contenido = useRef<HTMLDivElement | null>(null)
   const barra = useRef<HTMLDivElement | null>(null)
 
-  // La barra se mueve sin volver a pintar el contenido: alto y posición van directo a su estilo.
-  const medir = useCallback(() => {
+  // La barra se mueve sin volver a pintar el contenido: alto y posición van directo a su estilo. Es lo único que cambia al
+  // desplazar, así que es lo único que corre en `scroll` (barato).
+  const pintarBarra = useCallback(() => {
     const c = caja.current
     const b = barra.current
     if (c && b) pintar(b, c, c.clientHeight - 2 * MARGEN, MARGEN)
-    if (c) {
-      const modo = modoColumna(c, esAngosta())
-      c.style.overscrollBehavior = modo.contener ? 'contain' : 'auto'
-      c.style.overflow = modo.suelta ? 'visible' : ''
-    }
   }, [])
+  // El modo columna (si contiene el desbordamiento, si suelta el overflow) solo cambia con el TAMAÑO, no al desplazar:
+  // escribir `overflow`/`overscroll` en cada `scroll` invalidaba el layout y trababa el dedo (2026-12-14, Edison: «se lentea»).
+  const ajustarModo = useCallback(() => {
+    const c = caja.current
+    if (!c) return
+    const modo = modoColumna(c, esAngosta())
+    c.style.overscrollBehavior = modo.contener ? 'contain' : 'auto'
+    c.style.overflow = modo.suelta ? 'visible' : ''
+  }, [])
+  const medir = useCallback(() => { pintarBarra(); ajustarModo() }, [pintarBarra, ajustarModo])
+  // Al desplazar, solo la barra y coalescida a un frame; el modo se reajusta en el ResizeObserver, que es cuando puede cambiar.
+  const rafBarra = useRef(0)
+  const alDesplazar = useCallback((e: UIEvent<HTMLDivElement>) => {
+    if (!rafBarra.current) rafBarra.current = requestAnimationFrame(() => { rafBarra.current = 0; pintarBarra() })
+    onScroll?.(e)
+  }, [pintarBarra, onScroll])
 
   useLayoutEffect(() => {
     medir()
@@ -161,7 +173,7 @@ export const Desplazable = forwardRef<HTMLDivElement, PropsDesplazable>(function
     const ro = new ResizeObserver(medir)
     if (caja.current) ro.observe(caja.current)
     if (contenido.current) ro.observe(contenido.current)
-    return () => ro.disconnect()
+    return () => { ro.disconnect(); if (rafBarra.current) cancelAnimationFrame(rafBarra.current) }
   }, [medir])
 
   const ponerCaja = (el: HTMLDivElement | null) => {
@@ -179,7 +191,7 @@ export const Desplazable = forwardRef<HTMLDivElement, PropsDesplazable>(function
     <Box {...resto} className={className} sx={[{ position: 'relative', display: 'flex', flexDirection: 'column', minHeight: 0 }, ...(Array.isArray(sx) ? sx : [sx])]}>
       <Box
         ref={ponerCaja}
-        onScroll={(e: UIEvent<HTMLDivElement>) => { medir(); onScroll?.(e) }}
+        onScroll={alDesplazar}
         sx={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'auto', scrollbarWidth: 'none', '&::-webkit-scrollbar': { display: 'none' } }}
       >
         <Box ref={contenido} sx={sxContenido}>{children}</Box>

@@ -160,6 +160,14 @@ export const TablaDesplazable = forwardRef<HTMLDivElement, PropsTablaDesplazable
     }
   }, [])
 
+  // El desplazamiento mide y escribe estilos; coalescerlo a un frame evita el reflujo forzado por cada evento (2026-12-14,
+  // Edison: «al correr rápido se lentea»): en el celular, mover el dedo dispara decenas de `scroll` por segundo.
+  const rafMedir = useRef(0)
+  const alDesplazar = useCallback(() => {
+    if (rafMedir.current) return
+    rafMedir.current = requestAnimationFrame(() => { rafMedir.current = 0; medir() })
+  }, [medir])
+
   useLayoutEffect(() => {
     medir()
     if (typeof ResizeObserver === 'undefined') return
@@ -174,6 +182,7 @@ export const TablaDesplazable = forwardRef<HTMLDivElement, PropsTablaDesplazable
     return () => {
       ro.disconnect()
       window.removeEventListener('resize', medir)
+      if (rafMedir.current) cancelAnimationFrame(rafMedir.current)
     }
   }, [medir, pagina])
 
@@ -257,7 +266,7 @@ export const TablaDesplazable = forwardRef<HTMLDivElement, PropsTablaDesplazable
           <Box ref={anchoEspejo} sx={{ height: '1px' }} />
         </Box>
       )}
-      <Box ref={ponerCaja} onScroll={pagina ? undefined : medir} onKeyDown={tecla} tabIndex={0} role="region" aria-label={etiqueta}
+      <Box ref={ponerCaja} onScroll={pagina ? undefined : alDesplazar} onKeyDown={tecla} tabIndex={0} role="region" aria-label={etiqueta}
         // Solo a lo ancho se contiene el desplazamiento (que el gesto lateral no vuelva a la página anterior). A lo alto NO:
         // con `contain` en los dos ejes, la rueda sobre una tabla sin alto propio (la bandeja) no bajaba la página y había
         // que llevar el puntero fuera de la tabla para desplazarse (2026-11-09, Edison).

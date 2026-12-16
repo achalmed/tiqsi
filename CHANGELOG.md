@@ -6,6 +6,12 @@ estado: activo
 
 ## [Unreleased]
 
+- **El desplazamiento de tablas y columnas no mide en cada cuadro** (2026-12-14, Edison, sobre el táctil del celular:
+  «al correr rápido se lentea»): `TablaDesplazable` y `Desplazable` agrupan ahora en un solo cuadro
+  (`requestAnimationFrame`) el cálculo que repetían en cada evento de `scroll`, y `Desplazable` dejó de escribir
+  `overflow`/`overscroll` al desplazar (solo cambian con el tamaño: se ajustan en el `ResizeObserver`). Menos reflujo
+  forzado, el dedo más suelto.
+
 - **El mosaico se acomoda a cada pantalla** (2026-12-13). `FranjaTitulo` gana tres formas: `portada` (la del Inicio,
   con el saludo grande), `compacta` (para la pantalla que es sobre todo una lista) y `apilada` (el título arriba y las
   acciones debajo, en paneles angostos). `Tesela` acepta `aviso` (ámbar: algo espera revisión, sin ser un error),
